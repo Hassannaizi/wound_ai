@@ -75,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               SizedBox(height: 20),
               Text(
-                'Welcome hassan soil',
+                'Welcome ',
                 style: TextStyle(
                   color: Colors.blue,
                   fontSize: 28,
