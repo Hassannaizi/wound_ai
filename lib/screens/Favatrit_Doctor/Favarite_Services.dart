@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../Language/localization_service.dart';
 import 'Favarite_Doctor.dart';
-import '../HOME/Home.dart'; // Doctor model
+import '../HOME/Home.dart';
 import 'Female_Doctor.dart';
 import 'Male_Doctor.dart';
 import 'Rating_doctor.dart';
 
 class Doctor_service extends StatefulWidget {
   final List<Doctor> doctors;
-
   Doctor_service({Key? key, required this.doctors}) : super(key: key);
 
   @override
@@ -24,11 +26,12 @@ class _DoctorServiceState extends State<Doctor_service> {
     filteredDoctors = widget.doctors;
   }
 
-  String selectedService = "Dermato-Endocrinology"; // Top dropdown default
-  String selectedEndService = "Cosmetic Bioengineering"; // Bottom dropdown default
+  String selectedService = "Dermato-Endocrinology";
+  String selectedEndService = "Cosmetic Bioengineering";
 
   @override
   Widget build(BuildContext context) {
+    final loc = Provider.of<LocalizationService>(context);
     final favoriteDoctors =
     filteredDoctors.where((doc) => doc.isFavorite).toList();
 
@@ -43,7 +46,7 @@ class _DoctorServiceState extends State<Doctor_service> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Services",
+          loc.text('services'), // localized title
           style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
         ),
         actions: [
@@ -61,11 +64,8 @@ class _DoctorServiceState extends State<Doctor_service> {
                 child: Row(
                   children: [
                     Text(
-                      "Sort by",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
+                      loc.text('sort_by'),
+                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
                     ),
                     SizedBox(width: 8),
                     ElevatedButton.icon(
@@ -75,7 +75,7 @@ class _DoctorServiceState extends State<Doctor_service> {
                         });
                       },
                       icon: Icon(Icons.sort_by_alpha, color: Colors.white),
-                      label: Text("A → Z"),
+                      label: Text(loc.text('sort_a_z')),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.blue,
                         shape: RoundedRectangleBorder(
@@ -154,7 +154,8 @@ class _DoctorServiceState extends State<Doctor_service> {
                               borderRadius: BorderRadius.circular(20),
                             ),
                           ),
-                          child: Text("Doctor", style: TextStyle(color: Colors.white)),
+                          child: Text(loc.text('doctors_title'),
+                              style: TextStyle(color: Colors.white)),
                         ),
                       ),
                       SizedBox(width: 12),
@@ -167,7 +168,8 @@ class _DoctorServiceState extends State<Doctor_service> {
                               borderRadius: BorderRadius.circular(20),
                             ),
                           ),
-                          child: Text("Service", style: TextStyle(color: Colors.white)),
+                          child: Text(loc.text('services'),
+                              style: TextStyle(color: Colors.white)),
                         ),
                       ),
                     ],
@@ -222,9 +224,7 @@ class _DoctorServiceState extends State<Doctor_service> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. "
-                      "Praesent pellentesque congue lorem, vel tincidunt tortor placerat a. "
-                      "Proin ac diam quam. Aenean in sagittis magna, ut feugiat diam.",
+                  loc.text('service_description'), // add key
                   style: TextStyle(color: Colors.black),
                 ),
               ),
@@ -242,14 +242,14 @@ class _DoctorServiceState extends State<Doctor_service> {
                 ),
                 child: Center(
                   child: Text(
-                    "Looking Doctors",
+                    loc.text('looking_doctors'), // add key
                     style: TextStyle(color: Colors.blue),
                   ),
                 ),
               ),
             ),
 
-            // Bottom Dropdown after last container
+            // Bottom Dropdown
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: Container(

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'AllDoctor_Appointment.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 import '../HOME/Home.dart';
+import 'AllDoctor_Appointment.dart';
 import 'Doctor_Appointment.dart';
 
 class CalendarScreen extends StatefulWidget {
@@ -17,9 +19,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
   int selectedMonth = DateTime.now().month;
   List<DateTime> selectedDates = [];
 
-  final List<String> monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+  final List<String> monthKeys = [
+    'january', 'february', 'march', 'april', 'may', 'june',
+    'july', 'august', 'september', 'october', 'november', 'december'
   ];
 
   List<DateTime> getDaysInMonth(int year, int month) {
@@ -29,6 +31,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
     var daysInMonth = getDaysInMonth(selectedDate.year, selectedMonth);
 
     return Scaffold(
@@ -36,10 +39,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 1,
-        title: Text('${widget.doctor.name.split(" ").first}\'s Calendar',
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+        title: Text(
+          "${widget.doctor.name.split(" ").first} ${locale.text('calendar')}",
+          style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+        ),
         leading: IconButton(
-            icon: Icon(Icons.arrow_back, color: Colors.blue),
+            icon: const Icon(Icons.arrow_back, color: Colors.blue),
             onPressed: () => Navigator.pop(context)),
         actions: [
           TextButton.icon(
@@ -51,26 +56,26 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ),
               );
             },
-            icon: Icon(Icons.calendar_today, color: Colors.white, size: 18),
-            label: Text("Schedule", style: TextStyle(color: Colors.white)),
+            icon: const Icon(Icons.calendar_today, color: Colors.white, size: 18),
+            label: Text(locale.text('schedule'),
+                style: const TextStyle(color: Colors.white)),
             style: TextButton.styleFrom(
               backgroundColor: Colors.blue,
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20)),
             ),
           ),
-
-          SizedBox(width: 8),
-          IconButton(onPressed: () {}, icon: Icon(Icons.phone, color: Colors.blue)),
-          IconButton(onPressed: () {}, icon: Icon(Icons.video_call, color: Colors.blue)),
-          IconButton(onPressed: () {}, icon: Icon(Icons.message, color: Colors.blue)),
-          SizedBox(width: 10),
+          const SizedBox(width: 8),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.phone, color: Colors.blue)),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.video_call, color: Colors.blue)),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.message, color: Colors.blue)),
+          const SizedBox(width: 10),
         ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -80,10 +85,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
+                    boxShadow: const [
                       BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
                     ]),
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -93,10 +98,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           radius: 45,
                           backgroundImage: AssetImage(widget.doctor.image),
                         ),
-                        SizedBox(width: 16),
+                        const SizedBox(width: 16),
                         Expanded(
                           child: Container(
-                            padding: EdgeInsets.all(10),
+                            padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                                 color: Colors.blue,
                                 borderRadius: BorderRadius.circular(12)),
@@ -105,37 +110,38 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.lightbulb, color: Colors.white, size: 18),
-                                    SizedBox(width: 6),
-                                    Text("15 Years",
-                                        style: TextStyle(
+                                    const Icon(Icons.lightbulb,
+                                        color: Colors.white, size: 18),
+                                    const SizedBox(width: 6),
+                                    Text("15 ${locale.text('years')}",
+                                        style: const TextStyle(
                                             color: Colors.white, fontSize: 14)),
                                   ],
                                 ),
-                                SizedBox(height: 4),
-                                Text("Experience",
-                                    style: TextStyle(color: Colors.white, fontSize: 12)),
+                                const SizedBox(height: 4),
+                                Text(locale.text('experience'),
+                                    style: const TextStyle(color: Colors.white, fontSize: 12)),
                               ],
                             ),
                           ),
                         )
                       ],
                     ),
-                    SizedBox(height: 16),
+                    const SizedBox(height: 16),
                     Container(
                       width: double.infinity,
-                      padding: EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                           color: Colors.blue, borderRadius: BorderRadius.circular(12)),
                       child: Text(
-                        "Focus: Specialized in ${widget.doctor.specialty}.",
-                        style: TextStyle(color: Colors.white, fontSize: 13, height: 1.4),
+                        "${locale.text('focus')}: ${widget.doctor.specialty}",
+                        style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.4),
                       ),
                     ),
-                    SizedBox(height: 16),
+                    const SizedBox(height: 16),
                     Container(
                       width: double.infinity,
-                      padding: EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
@@ -148,49 +154,49 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                   color: Colors.blue.shade900,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold)),
-                          SizedBox(height: 6),
+                          const SizedBox(height: 6),
                           Text(widget.doctor.specialty,
-                              style: TextStyle(color: Colors.black87, fontSize: 14)),
+                              style: const TextStyle(color: Colors.black87, fontSize: 14)),
                         ],
                       ),
                     ),
-                    SizedBox(height: 16),
+                    const SizedBox(height: 16),
                     Row(
                       children: [
-                        Icon(Icons.star, color: Colors.amber, size: 20),
-                        SizedBox(width: 4),
+                        const Icon(Icons.star, color: Colors.amber, size: 20),
+                        const SizedBox(width: 4),
                         Text(widget.doctor.rating.toString(),
-                            style: TextStyle(color: Colors.black87, fontSize: 14)),
-                        SizedBox(width: 20),
-                        Icon(Icons.access_time, color: Colors.blue, size: 18),
-                        SizedBox(width: 4),
+                            style: const TextStyle(color: Colors.black87, fontSize: 14)),
+                        const SizedBox(width: 20),
+                        const Icon(Icons.access_time, color: Colors.blue, size: 18),
+                        const SizedBox(width: 4),
                         Text("10am - 4pm",
-                            style: TextStyle(color: Colors.black87, fontSize: 14)),
+                            style: const TextStyle(color: Colors.black87, fontSize: 14)),
                       ],
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
 
               // Profile heading
-              Text("Profile",
+              Text(locale.text('profile'),
                   style: TextStyle(
                       fontSize: 18, fontWeight: FontWeight.bold, color: Colors.blue.shade900)),
-              SizedBox(height: 8),
+              const SizedBox(height: 8),
               Text(
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
-                style: TextStyle(fontSize: 14, color: Colors.black87, height: 1.4),
+                locale.text('profile_desc'),
+                style: const TextStyle(fontSize: 14, color: Colors.black87, height: 1.4),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
 
               // Month Selector + Calendar
               Container(
-                padding: EdgeInsets.all(12),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
+                    boxShadow: const [
                       BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
                     ]),
                 child: Column(
@@ -206,8 +212,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                               12,
                                   (index) => DropdownMenuItem(
                                   value: index + 1,
-                                  child: Text(monthNames[index],
-                                      style: TextStyle(fontWeight: FontWeight.bold)))),
+                                  child: Text(locale.text(monthKeys[index]),
+                                      style: const TextStyle(fontWeight: FontWeight.bold)))),
                           onChanged: (month) {
                             if (month != null) {
                               setState(() {
@@ -219,24 +225,32 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 12),
+                    const SizedBox(height: 12),
 
                     // Days row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
-                          .map((d) => Text(d, style: TextStyle(fontWeight: FontWeight.bold)))
+                      children: [
+                        locale.text('mon'),
+                        locale.text('tue'),
+                        locale.text('wed'),
+                        locale.text('thu'),
+                        locale.text('fri'),
+                        locale.text('sat'),
+                        locale.text('sun'),
+                      ]
+                          .map((d) => Text(d, style: const TextStyle(fontWeight: FontWeight.bold)))
                           .toList(),
                     ),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
 
                     // Dates Grid inside scrollable container
-                    Container(
-                      height: 300, // Adjust height as needed
+                    SizedBox(
+                      height: 300,
                       child: GridView.builder(
-                        physics: BouncingScrollPhysics(),
+                        physics: const BouncingScrollPhysics(),
                         itemCount: daysInMonth.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 7, mainAxisSpacing: 4, crossAxisSpacing: 4),
                         itemBuilder: (context, index) {
                           DateTime day = daysInMonth[index];
@@ -276,10 +290,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
         showSelectedLabels: false,
         showUnselectedLabels: false,
         items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.chat_bubble_outline), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.calendar_today_outlined), label: ''),
+          BottomNavigationBarItem(icon: const Icon(Icons.home), label: locale.text('home')),
+          BottomNavigationBarItem(icon: const Icon(Icons.chat_bubble_outline), label: locale.text('chat')),
+          BottomNavigationBarItem(icon: const Icon(Icons.person_outline), label: locale.text('profile')),
+          BottomNavigationBarItem(icon: const Icon(Icons.calendar_today_outlined), label: locale.text('calendar')),
         ],
       ),
     );

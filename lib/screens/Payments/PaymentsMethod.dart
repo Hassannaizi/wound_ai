@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 
 import 'Add_Card.dart';
 
@@ -14,11 +16,13 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "Payment Method",
-          style: TextStyle(color: Colors.blue),
+        title: Text(
+          lang.text("payment_method"),
+          style: const TextStyle(color: Colors.blue),
         ),
         centerTitle: true,
         backgroundColor: Colors.white,
@@ -31,9 +35,9 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Credit & Debit Card Section
-            const Text(
-              "Credit & Debit Card",
-              style: TextStyle(
+            Text(
+              lang.text("credit_debit_card"),
+              style: const TextStyle(
                   fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
             ),
             const SizedBox(height: 12),
@@ -44,10 +48,12 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
               ),
               elevation: 3,
               child: ListTile(
-                leading: const Icon(Icons.credit_card, color: Colors.blue, size: 28),
-                title: const Text(
-                  "Add New Card",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                leading:
+                const Icon(Icons.credit_card, color: Colors.blue, size: 28),
+                title: Text(
+                  lang.text("add_new_card"),
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.w500),
                 ),
                 trailing: Radio<String>(
                   value: "card",
@@ -58,7 +64,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const AddCardScreen(),
+                        builder: (context) => AddCardScreen(),
                       ),
                     );
                   },
@@ -66,11 +72,10 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                 ),
                 onTap: () {
                   setState(() => _selectedMethod = "card");
-                  // Navigate to Add Card screen
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const AddCardScreen(),
+                      builder: (context) => AddCardScreen(),
                     ),
                   );
                 },
@@ -80,9 +85,9 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
             const SizedBox(height: 24),
 
             // More Payment Options
-            const Text(
-              "More Payment Options",
-              style: TextStyle(
+            Text(
+              lang.text("more_payment_options"),
+              style: const TextStyle(
                   fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
             ),
             const SizedBox(height: 12),
@@ -90,7 +95,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
             // Apple Pay
             _buildPaymentOption(
               icon: Icons.phone_iphone,
-              title: "Apple Pay",
+              title: lang.text("apple_pay"),
               value: "apple",
             ),
             const SizedBox(height: 12),
@@ -98,7 +103,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
             // PayPal
             _buildPaymentOption(
               icon: Icons.account_balance_wallet,
-              title: "PayPal",
+              title: lang.text("paypal"),
               value: "paypal",
             ),
             const SizedBox(height: 12),
@@ -106,7 +111,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
             // Google Pay
             _buildPaymentOption(
               icon: Icons.android,
-              title: "Google Pay",
+              title: lang.text("google_pay"),
               value: "google",
             ),
           ],
@@ -128,7 +133,8 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
       ),
       child: ListTile(
         leading: Icon(icon, color: Colors.blue, size: 28),
-        title: Text(title, style: const TextStyle(fontSize: 16, color: Colors.blue)),
+        title: Text(title,
+            style: const TextStyle(fontSize: 16, color: Colors.blue)),
         trailing: Radio<String>(
           value: value,
           groupValue: _selectedMethod,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../Language/localization_service.dart';
 import 'Favarite_Doctor.dart'; // your custom favorite screen
 import 'Rating_doctor.dart';  // your custom rating screen
 import '../HOME/Home.dart';
@@ -17,6 +18,8 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final localization = LocalizationService(); // get your instance properly (Provider, etc.)
+
     // Filter + Sort doctors
     List<Doctor> filteredDoctors = widget.favoriteDoctors
         .where((doc) => doc.name.toLowerCase().contains(searchQuery.toLowerCase()))
@@ -34,14 +37,13 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Doctors",
+          localization.text('doctors_title'),
           style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
             icon: Icon(Icons.search, color: Colors.blue),
             onPressed: () async {
-              // show search dialog
               final result = await showSearch<String>(
                 context: context,
                 delegate: DoctorSearchDelegate(widget.favoriteDoctors),
@@ -60,7 +62,6 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Sort + Filters Row
-          // Sort + Filters Row
           Padding(
             padding: const EdgeInsets.all(2.0),
             child: SingleChildScrollView(
@@ -68,7 +69,7 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
               child: Row(
                 children: [
                   Text(
-                    "Sort by",
+                    localization.text('sort_by'),
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
@@ -84,7 +85,7 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
                       });
                     },
                     icon: Icon(Icons.sort_by_alpha, color: Colors.white),
-                    label: Text("A → Z"),
+                    label: Text(localization.text('sort_a_z')),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
                       shape: RoundedRectangleBorder(
@@ -156,12 +157,10 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
             ),
           ),
 
-
-
           // Doctor List
           Expanded(
             child: filteredDoctors.isEmpty
-                ? Center(child: Text("No favorite doctors yet ❤"))
+                ? Center(child: Text(localization.text('no_favorite_doctors')))
                 : ListView.builder(
               padding: EdgeInsets.all(12),
               itemCount: filteredDoctors.length,
@@ -177,7 +176,6 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Doctor Info
                       Row(
                         children: [
                           CircleAvatar(
@@ -205,12 +203,9 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
                         ],
                       ),
                       SizedBox(height: 8),
-
-                      // Action Row (Info button + icons together)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          // Info Button (left)
                           ElevatedButton.icon(
                             onPressed: () {
                               Navigator.push(
@@ -221,9 +216,8 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
                                 ),
                               );
                             },
-                            icon: Icon(Icons.info,
-                                color: Colors.white, size: 16),
-                            label: Text("Info"),
+                            icon: Icon(Icons.info, color: Colors.white, size: 16),
+                            label: Text(localization.text('info_btn')),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.blue,
                               foregroundColor: Colors.white,
@@ -232,23 +226,18 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
                               ),
                             ),
                           ),
-
-                          // Icons (right)
                           Row(
                             children: [
                               IconButton(
-                                icon: Icon(Icons.calendar_today,
-                                    color: Colors.blue),
+                                icon: Icon(Icons.calendar_today, color: Colors.blue),
                                 onPressed: () {},
                               ),
                               IconButton(
-                                icon: Icon(Icons.help_outline,
-                                    color: Colors.blue),
+                                icon: Icon(Icons.help_outline, color: Colors.blue),
                                 onPressed: () {},
                               ),
                               IconButton(
-                                icon: Icon(Icons.info_outline,
-                                    color: Colors.blue),
+                                icon: Icon(Icons.info_outline, color: Colors.blue),
                                 onPressed: () {},
                               ),
                               IconButton(
@@ -290,12 +279,11 @@ class _FavoriteDoctorScreenState extends State<FavoriteDoctorScreen> {
           BottomNavigationBarItem(icon: Icon(Icons.calendar_today_outlined), label: ''),
         ],
       ),
-
     );
   }
 }
 
-/// 🔍 Custom Search Delegate for Doctors
+/// 🔍 Doctor Search Delegate
 class DoctorSearchDelegate extends SearchDelegate<String> {
   final List<Doctor> doctors;
   DoctorSearchDelegate(this.doctors);
@@ -329,8 +317,7 @@ class DoctorSearchDelegate extends SearchDelegate<String> {
       itemCount: results.length,
       itemBuilder: (context, index) {
         return ListTile(
-          leading: CircleAvatar(
-              backgroundImage: AssetImage(results[index].image)),
+          leading: CircleAvatar(backgroundImage: AssetImage(results[index].image)),
           title: Text(results[index].name),
           subtitle: Text(results[index].specialty),
           onTap: () => close(context, results[index].name),
@@ -352,18 +339,17 @@ class MaleDoctorsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localization = LocalizationService();
     return Scaffold(
-      appBar: AppBar(title: Text("Male Doctors")),
+      appBar: AppBar(title: Text(localization.text('male_doctors_title'))),
       body: maleDoctors.isEmpty
-          ? Center(child: Text("No male doctors found"))
+          ? Center(child: Text(localization.text('no_male_doctors')))
           : ListView.builder(
         itemCount: maleDoctors.length,
         itemBuilder: (context, index) {
           final doc = maleDoctors[index];
           return ListTile(
-            leading: CircleAvatar(
-              backgroundImage: AssetImage(doc.image),
-            ),
+            leading: CircleAvatar(backgroundImage: AssetImage(doc.image)),
             title: Text(doc.name),
             subtitle: Text(doc.specialty),
           );
@@ -380,18 +366,17 @@ class FemaleDoctorsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localization = LocalizationService();
     return Scaffold(
-      appBar: AppBar(title: Text("Female Doctors")),
+      appBar: AppBar(title: Text(localization.text('female_doctors_title'))),
       body: femaleDoctors.isEmpty
-          ? Center(child: Text("No female doctors found"))
+          ? Center(child: Text(localization.text('no_female_doctors')))
           : ListView.builder(
         itemCount: femaleDoctors.length,
         itemBuilder: (context, index) {
           final doc = femaleDoctors[index];
           return ListTile(
-            leading: CircleAvatar(
-              backgroundImage: AssetImage(doc.image),
-            ),
+            leading: CircleAvatar(backgroundImage: AssetImage(doc.image)),
             title: Text(doc.name),
             subtitle: Text(doc.specialty),
           );

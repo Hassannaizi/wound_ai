@@ -35,13 +35,17 @@ class _LoginScreenState extends State<Welcomescreen> {
 
               // Big title
               Text(
-                'Wound AI',
+                'P&C',
                 style: TextStyle(
                   color: Colors.blue,
-                  fontSize: 46,
+                  fontSize: 34     ,
                   fontWeight: FontWeight.bold,
                 ),
+                maxLines: 1,           // Allow only 1 line
+                overflow: TextOverflow.ellipsis, // Show "..." if too long
+                softWrap: false,       // Prevent wrapping
               ),
+
 
               SizedBox(height: 10),
 

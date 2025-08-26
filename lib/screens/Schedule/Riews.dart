@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../HOME/Home.dart';
 import '../Notification_chat/Chat.dart';
 import '../Profile/Profile.dart';
 import 'Doctor_profile.dart'; // Doctor model
+import '../../Language/localization_service.dart';
 
 class AddReviewScreen extends StatefulWidget {
   final Doctor doctor;
@@ -18,15 +20,17 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "Add Review",
-          style: TextStyle(color: Colors.blue),
+        title: Text(
+          locale.text('review_title'),
+          style: const TextStyle(color: Colors.blue),
         ),
         centerTitle: true,
         backgroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.blue), // back arrow also blue
+        iconTheme: const IconThemeData(color: Colors.blue),
       ),
 
       body: Padding(
@@ -36,21 +40,22 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
           children: [
             const SizedBox(height: 20),
 
-            const Text(
-              "Review",
-              style: TextStyle(
+            Text(
+              locale.text('review_heading'),
+              style: const TextStyle(
                   fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black),
             ),
             const SizedBox(height: 8),
-            const Text(
-              "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do "
-                  "eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-              style: TextStyle(fontSize: 14, color: Colors.black87),
+
+            Text(
+              locale.text('review_desc'),
+              style: const TextStyle(fontSize: 14, color: Colors.black87),
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
-            // Doctor Info Centered
+
+            // Doctor Info
             Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 CircleAvatar(
@@ -78,7 +83,6 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
                 ),
                 const SizedBox(height: 10),
 
-                // Fav + Stars
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
@@ -96,12 +100,11 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
 
             const SizedBox(height: 20),
 
-            // Comment label
-            const Align(
+            Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Your Review",
-                style: TextStyle(
+                locale.text('your_review'),
+                style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: Colors.black),
@@ -109,12 +112,11 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
             ),
             const SizedBox(height: 8),
 
-            // Comment box
             TextField(
               controller: _commentController,
               maxLines: 4,
               decoration: InputDecoration(
-                hintText: "Enter your comment here...",
+                hintText: locale.text('review_hint'),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -123,18 +125,18 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
 
             const Spacer(),
 
-            // Add Review button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () {
                   final comment = _commentController.text.trim();
                   if (comment.isNotEmpty) {
-                    // TODO: send to backend
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                          content:
-                          Text("Review added for ${widget.doctor.name}")),
+                        content: Text(
+                          "${locale.text('review_success')} ${widget.doctor.name}",
+                        ),
+                      ),
                     );
                     Navigator.pop(context);
                   }
@@ -146,8 +148,10 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: const Text("Add Review",
-                    style: TextStyle(fontSize: 16, color: Colors.white)),
+                child: Text(
+                  locale.text('add_review_btn'),
+                  style: const TextStyle(fontSize: 16, color: Colors.white),
+                ),
               ),
             )
           ],
@@ -198,14 +202,11 @@ class _AddReviewScreenState extends State<AddReviewScreen> {
             );
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.person_outline), label: 'Profile'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_today_outlined), label: 'Calendar'),
+        items: [
+          BottomNavigationBarItem(icon: const Icon(Icons.home), label: locale.text('home')),
+          BottomNavigationBarItem(icon: const Icon(Icons.chat_bubble_outline), label: locale.text('chat')),
+          BottomNavigationBarItem(icon: const Icon(Icons.person_outline), label: locale.text('profile')),
+          BottomNavigationBarItem(icon: const Icon(Icons.calendar_today_outlined), label: locale.text('calendar')),
         ],
       ),
     );

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'AllDoctor_Appointment.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 import '../HOME/Home.dart';
+import 'AllDoctor_Appointment.dart';
 
 class AppointmentDetailsScreen extends StatelessWidget {
   final Doctor doctor;
@@ -14,6 +16,8 @@ class AppointmentDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
     String patientType = appointmentData['patientType'] ?? '';
     String name = appointmentData['name'] ?? '';
     String age = appointmentData['age'] ?? '';
@@ -24,7 +28,7 @@ class AppointmentDetailsScreen extends StatelessWidget {
 
     String formattedDate = date != null
         ? "${date.day}-${date.month}-${date.year}"
-        : "Date not selected";
+        : locale.text('date_not_selected');
 
     Widget buildRow(String label, String value) {
       return Padding(
@@ -32,7 +36,7 @@ class AppointmentDetailsScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: TextStyle(fontWeight: FontWeight.bold)),
+            Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
             Text(value),
           ],
         ),
@@ -42,24 +46,29 @@ class AppointmentDetailsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Your Appointment",
-          style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+          locale.text('your_appointment'), // ✅ localized
+          style: const TextStyle(
+            color: Colors.blue,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         backgroundColor: Colors.white,
-        iconTheme: IconThemeData(color: Colors.blue),
+        iconTheme: const IconThemeData(color: Colors.blue),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // --- Doctor Container (unchanged)
+            // --- Doctor Info Card
             Container(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0,3))],
+                boxShadow: const [
+                  BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
+                ],
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,13 +77,13 @@ class AppointmentDetailsScreen extends StatelessWidget {
                     radius: 40,
                     backgroundImage: AssetImage(doctor.image),
                   ),
-                  SizedBox(width: 12),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
-                          padding: EdgeInsets.all(12),
+                          padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
                             color: Colors.blue.shade50,
                             borderRadius: BorderRadius.circular(12),
@@ -90,34 +99,33 @@ class AppointmentDetailsScreen extends StatelessWidget {
                                   color: Colors.blue.shade900,
                                 ),
                               ),
-                              SizedBox(height: 4),
+                              const SizedBox(height: 4),
                               Text(
                                 doctor.specialty,
-                                style: TextStyle(fontSize: 14, color: Colors.black87),
+                                style: const TextStyle(fontSize: 14, color: Colors.black87),
                               ),
                             ],
                           ),
                         ),
-                        SizedBox(height: 12),
+                        const SizedBox(height: 12),
                         Row(
                           children: [
-                            Icon(Icons.star, color: Colors.orange, size: 18),
-                            SizedBox(width: 4),
+                            const Icon(Icons.star, color: Colors.orange, size: 18),
+                            const SizedBox(width: 4),
                             Text("${doctor.rating ?? '5'}"),
-                            SizedBox(width: 16),
-                            Icon(Icons.people, color: Colors.green, size: 18),
-                            SizedBox(width: 4),
-                            //  Text("${doctor.patients ?? '60'}"),
-                            Spacer(),
+                            const SizedBox(width: 16),
+                            const Icon(Icons.people, color: Colors.green, size: 18),
+                            const SizedBox(width: 4),
+                            const Spacer(),
                             IconButton(
                               onPressed: () {},
-                              icon: Icon(Icons.help_outline, color: Colors.blue),
-                              tooltip: "Info",
+                              icon: const Icon(Icons.help_outline, color: Colors.blue),
+                              tooltip: locale.text('info'), // ✅ localized
                             ),
                             IconButton(
                               onPressed: () {},
-                              icon: Icon(Icons.favorite_border, color: Colors.red),
-                              tooltip: "Favorite",
+                              icon: const Icon(Icons.favorite_border, color: Colors.red),
+                              tooltip: locale.text('favorite'), // ✅ localized
                             ),
                           ],
                         ),
@@ -128,65 +136,54 @@ class AppointmentDetailsScreen extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
 
-
-
-            // --- Appointment Details Container
-
+            // --- Appointment Details
             Container(
-
-              padding: EdgeInsets.all(12),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
+                boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4)],
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Date & Time
-                  Divider(color: Colors.blue, thickness: 2),
+                  const Divider(color: Colors.blue, thickness: 2),
                   Container(
                     width: double.infinity,
-                    padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                     decoration: BoxDecoration(
                       color: Colors.blue,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      "Month & Year",
-                      style: TextStyle(
+                      locale.text('month_year'), // ✅ localized
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
                     ),
                   ),
-                  buildRow("Date & Time", "$formattedDate, $time"),
+                  buildRow(locale.text('date_time'), "$formattedDate, $time"), // ✅ localized
 
-                  Divider(color: Colors.blue, thickness: 2),
+                  const Divider(color: Colors.blue, thickness: 2),
+                  const SizedBox(height: 8),
 
-                 
-                  SizedBox(height: 8),
+                  buildRow(locale.text('booking_for'), patientType), // ✅ localized
+                  buildRow(locale.text('full_name'), name), // ✅ localized
+                  buildRow(locale.text('age'), age), // ✅ localized
+                  buildRow(locale.text('gender'), gender), // ✅ localized
 
-                  // Booking for
-                  buildRow("Booking for", patientType),
+                  const Divider(color: Colors.blue, thickness: 2),
 
-                  // Patient info
-                  buildRow("Full Name", name),
-                  buildRow("Age", age),
-                  buildRow("Gender", gender),
-                  Divider(color: Colors.blue, thickness: 2),
-
-                  // Problem description
-                  Text("Problem", style: TextStyle(fontWeight: FontWeight.bold)),
-                  SizedBox(height: 4),
-                  Text(problem, style: TextStyle(fontSize: 14)),
+                  Text(locale.text('problem'), style: const TextStyle(fontWeight: FontWeight.bold)), // ✅ localized
+                  const SizedBox(height: 4),
+                  Text(problem, style: const TextStyle(fontSize: 14)),
                 ],
               ),
             ),
-
           ],
         ),
       ),

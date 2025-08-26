@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:wound_buddy_new/Language/localization_service.dart';
 import 'package:wound_buddy_new/screens/HOME/Home.dart';
 
 class NotificationScreen extends StatelessWidget {
@@ -6,6 +8,8 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localization = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
@@ -15,8 +19,8 @@ class NotificationScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: Colors.blue),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text(
-          "Notification",
+        title: Text(
+          localization.text('notification'),
           style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
         ),
         actions: [
@@ -29,7 +33,7 @@ class NotificationScreen extends StatelessWidget {
               ),
             ),
             onPressed: () {},
-            child: const Text("New", style: TextStyle(color: Colors.white)),
+            child: Text(localization.text('new'), style: TextStyle(color: Colors.white)),
           )
         ],
       ),
@@ -48,14 +52,14 @@ class NotificationScreen extends StatelessWidget {
                     backgroundColor: Colors.blue,
                   ),
                   onPressed: () {},
-                  child: const Text("Today", style: TextStyle(color: Colors.white)),
+                  child: Text(localization.text('today'), style: TextStyle(color: Colors.white)),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.grey[300],
                   ),
                   onPressed: () {},
-                  child: const Text("All", style: TextStyle(color: Colors.blue)),
+                  child: Text(localization.text('all'), style: TextStyle(color: Colors.blue)),
                 ),
               ],
             ),
@@ -66,20 +70,40 @@ class NotificationScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                buildNotificationItem("Scheduled appointment", "2 m",
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
-                buildNotificationItem("Scheduled Change", "2 h",
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
-                buildNotificationItem("Medical notes", "3 h",
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
+                buildNotificationItem(
+                    context,
+                    localization.text('scheduled_appointment'),
+                    "2 m",
+                    localization.text('notification_desc_1')
+                ),
+                buildNotificationItem(
+                    context,
+                    localization.text('scheduled_change'),
+                    "2 h",
+                    localization.text('notification_desc_2')
+                ),
+                buildNotificationItem(
+                    context,
+                    localization.text('medical_notes'),
+                    "3 h",
+                    localization.text('notification_desc_3')
+                ),
                 const SizedBox(height: 10),
-                const Text("Yesterday", style: TextStyle(fontWeight: FontWeight.bold)),
-                buildNotificationItem("Scheduled appointment", "1 d",
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
+                Text(localization.text('yesterday'), style: TextStyle(fontWeight: FontWeight.bold)),
+                buildNotificationItem(
+                    context,
+                    localization.text('scheduled_appointment'),
+                    "1 d",
+                    localization.text('notification_desc_1')
+                ),
                 const SizedBox(height: 10),
                 const Text("15 April", style: TextStyle(fontWeight: FontWeight.bold)),
-                buildNotificationItem("Medical history update", "5 d",
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
+                buildNotificationItem(
+                    context,
+                    localization.text('medical_history_update'),
+                    "5 d",
+                    localization.text('notification_desc_2')
+                ),
               ],
             ),
           ),
@@ -93,7 +117,7 @@ class NotificationScreen extends StatelessWidget {
         unselectedItemColor: Colors.white70,
         showSelectedLabels: false,
         showUnselectedLabels: false,
-        items: [
+        items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: ''),
           BottomNavigationBarItem(icon: Icon(Icons.chat_bubble_outline), label: ''),
           BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: ''),
@@ -103,7 +127,7 @@ class NotificationScreen extends StatelessWidget {
     );
   }
 
-  Widget buildNotificationItem(String title, String time, String description) {
+  Widget buildNotificationItem(BuildContext context, String title, String time, String description) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
@@ -117,12 +141,12 @@ class NotificationScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-              Text(time, style: const TextStyle(color: Colors.grey)),
+              Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+              Text(time, style: TextStyle(color: Colors.grey)),
             ],
           ),
           const SizedBox(height: 4),
-          Text(description, style: const TextStyle(color: Colors.black54)),
+          Text(description, style: TextStyle(color: Colors.black54)),
         ],
       ),
     );

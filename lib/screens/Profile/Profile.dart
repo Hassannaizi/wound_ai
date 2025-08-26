@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 
 import '../HOME/Home.dart';
 import '../Payments/PaymentsMethod.dart';
@@ -20,6 +22,8 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       backgroundColor: Colors.white,
 
@@ -35,9 +39,9 @@ class ProfileScreen extends StatelessWidget {
             );
           },
         ),
-        title: const Text(
-          "My Profile",
-          style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+        title: Text(
+          locale.text("my_profile"),
+          style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         actions: [
@@ -99,7 +103,7 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 buildMenuItem(
                   Icons.person_outline,
-                  "Profile",
+                  locale.text("profile"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -107,12 +111,11 @@ class ProfileScreen extends StatelessWidget {
                     );
                   },
                 ),
-                buildMenuItem(Icons.favorite_border, "Favorite"),
+                buildMenuItem(Icons.favorite_border, locale.text("favorite")),
 
-                // ✅ Payment Method (for future screen)
                 buildMenuItem(
                   Icons.payment,
-                  "Payment Method",
+                  locale.text("payment_method"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -121,10 +124,9 @@ class ProfileScreen extends StatelessWidget {
                   },
                 ),
 
-                // ✅ Privacy Policy Navigation
                 buildMenuItem(
                   Icons.privacy_tip_outlined,
-                  "Privacy Policy",
+                  locale.text("privacy_policy"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -135,7 +137,7 @@ class ProfileScreen extends StatelessWidget {
 
                 buildMenuItem(
                   Icons.settings,
-                  "Setting",
+                  locale.text("setting"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -144,24 +146,22 @@ class ProfileScreen extends StatelessWidget {
                   },
                 ),
 
-                // ✅ Help Button
                 buildMenuItem(
                   Icons.help_outline,
-                  "Help",
+                  locale.text("help"),
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const  HelpCenterFAQ()),
+                      MaterialPageRoute(builder: (context) => const HelpCenterFAQ()),
                     );
                   },
                 ),
 
-                // ✅ Logout with Popup
                 buildMenuItem(
                   Icons.logout,
-                  "Logout",
+                  locale.text("logout"),
                   onTap: () {
-                    _showLogoutDialog(context);
+                    _showLogoutDialog(context, locale);
                   },
                 ),
               ],
@@ -170,13 +170,12 @@ class ProfileScreen extends StatelessWidget {
         ],
       ),
 
-      // Bottom Navigation
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.blue,
         type: BottomNavigationBarType.fixed,
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.white70,
-        currentIndex: 2, // Profile tab active
+        currentIndex: 2,
         onTap: (index) {
           if (index == 0) {
             Navigator.push(
@@ -201,54 +200,49 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  /// ✅ buildMenuItem with onTap
   Widget buildMenuItem(IconData icon, String title, {VoidCallback? onTap}) {
     return ListTile(
       leading: Icon(icon, color: Colors.blue),
-      title: Text(
-        title,
-        style: const TextStyle(fontSize: 16, color: Colors.black),
-      ),
+      title: Text(title, style: const TextStyle(fontSize: 16, color: Colors.black)),
       trailing: const Icon(Icons.arrow_forward_ios, color: Colors.blue, size: 18),
       onTap: onTap,
     );
   }
 
-  /// ✅ Logout Confirmation Dialog
-  void _showLogoutDialog(BuildContext context) {
+  void _showLogoutDialog(BuildContext context, LocalizationService locale) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Center(
+        title: Center(
           child: Text(
-            "Logout",
-            style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+            locale.text("logout"),
+            style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
           ),
         ),
-        content: const Text(
-          "Are you sure you want to log out?",
+        content: Text(
+          locale.text("logout_confirmation"),
           textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.black),
+          style: const TextStyle(color: Colors.black),
         ),
         actionsAlignment: MainAxisAlignment.spaceEvenly,
         actions: [
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.grey),
             onPressed: () {
-              Navigator.pop(context); // Close dialog
+              Navigator.pop(context);
             },
-            child: const Text("Cancel", style: TextStyle(color: Colors.white)),
+            child: Text(locale.text("cancel"), style: const TextStyle(color: Colors.white)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
             onPressed: () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (_) =>  Welcomescreen()),
+                MaterialPageRoute(builder: (_) => Welcomescreen()),
                     (route) => false,
               );
             },
-            child: const Text("Yes, Logout", style: TextStyle(color: Colors.white)),
+            child: Text(locale.text("yes_logout"), style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),

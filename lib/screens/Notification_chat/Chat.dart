@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 import '../HOME/Home.dart';
 import '../Profile/Profile.dart';
 import '../Schedule/Doctor_profile.dart';
@@ -20,32 +21,45 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController _controller = TextEditingController();
-  final List<Map<String, dynamic>> _messages = [
-    {
-      "text":
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "time": "09:00",
-      "isMe": false
-    },
-    {
-      "text":
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "time": "09:30",
-      "isMe": true
-    },
-    {
-      "text":
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-      "time": "09:43",
-      "isMe": false
-    },
-    {"text": "🎤 Voice message", "time": "09:50", "isMe": true},
-    {
-      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-      "time": "09:55",
-      "isMe": false
-    },
-  ];
+  late List<Map<String, dynamic>> _messages;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Initialize messages using the provided localization service
+    final localization = Provider.of<LocalizationService>(context, listen: false);
+    _updateMessages(localization);
+  }
+
+  void _updateMessages(LocalizationService localization) {
+    _messages = [
+      {
+        "text": localization.text('chat_msg_1'),
+        "time": "09:00",
+        "isMe": false
+      },
+      {
+        "text": localization.text('chat_msg_1'),
+        "time": "09:30",
+        "isMe": true
+      },
+      {
+        "text": localization.text('chat_msg_1'),
+        "time": "09:43",
+        "isMe": false
+      },
+      {
+        "text": localization.text('voice_message'), // 🎤 Voice message
+        "time": "09:50",
+        "isMe": true
+      },
+      {
+        "text": localization.text('chat_msg_3'),
+        "time": "09:55",
+        "isMe": false
+      },
+    ];
+  }
 
   void _sendMessage() {
     if (_controller.text.trim().isEmpty) return;
@@ -61,11 +75,11 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // ✅ Show only first name
     final String firstName = widget.doctorName.split(" ").first;
+    final localization = Provider.of<LocalizationService>(context); // Use Provider
 
     return Scaffold(
-      backgroundColor: Colors.grey[200], // 🔵 Light background for chat area
+      backgroundColor: Colors.grey[200],
       appBar: AppBar(
         backgroundColor: Colors.blue,
         elevation: 0,
@@ -91,7 +105,6 @@ class _ChatScreenState extends State<ChatScreen> {
           SizedBox(width: 10),
         ],
       ),
-
       body: Column(
         children: [
           Expanded(
@@ -109,9 +122,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     padding: const EdgeInsets.all(12),
                     constraints: const BoxConstraints(maxWidth: 280),
                     decoration: BoxDecoration(
-                      color: msg["isMe"]
-                          ? Colors.blue[600]
-                          : Colors.white, // ✅ Different bubble colors
+                      color: msg["isMe"] ? Colors.blue[600] : Colors.white,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
@@ -128,8 +139,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         Text(
                           msg["text"],
                           style: TextStyle(
-                            color:
-                            msg["isMe"] ? Colors.white : Colors.black87,
+                            color: msg["isMe"] ? Colors.white : Colors.black87,
                             fontSize: 15,
                           ),
                         ),
@@ -150,19 +160,17 @@ class _ChatScreenState extends State<ChatScreen> {
               },
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.all(8.0),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Dr. Olivia is typing...",
-                style: TextStyle(
+                "$firstName ${localization.text('typing')}", // Added doctor name
+                style: const TextStyle(
                     color: Colors.black54, fontStyle: FontStyle.italic),
               ),
             ),
           ),
-
-          // ✅ Message Input
           SafeArea(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
@@ -182,8 +190,8 @@ class _ChatScreenState extends State<ChatScreen> {
                       ),
                       child: TextField(
                         controller: _controller,
-                        decoration: const InputDecoration(
-                          hintText: "Write here...",
+                        decoration: InputDecoration(
+                          hintText: localization.text('write_here'),
                           border: InputBorder.none,
                         ),
                       ),
@@ -199,8 +207,6 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
         ],
       ),
-
-      // ✅ Bottom Navigation
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.blue,
         type: BottomNavigationBarType.fixed,
@@ -209,38 +215,31 @@ class _ChatScreenState extends State<ChatScreen> {
         onTap: (index) {
           if (index == 0) {
             Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                    builder: (_) => DoctorDashboard()));
-          } else if (index == 1) {
-            // Already on Chat → stay
+                context, MaterialPageRoute(builder: (_) => DoctorDashboard()));
           } else if (index == 2) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                builder: (_) =>
-                    ProfileScreen(
-                      doctorName: widget.doctorName,
-                      doctorImage: widget.doctorImage,
-                    ),
+                builder: (_) => ProfileScreen(
+                  doctorName: widget.doctorName,
+                  doctorImage: widget.doctorImage,
+                ),
               ),
             );
-            // } else if (index == 3) {
-            //   Navigator.pushReplacement(
-            //       context,
-            //       MaterialPageRoute(
-            //           builder: (_) => const CalendarScreen()));
-            // }
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+        items: [
           BottomNavigationBarItem(
-              icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
+              icon: const Icon(Icons.home), label: localization.text('home')),
           BottomNavigationBarItem(
-              icon: Icon(Icons.person_outline), label: 'Profile'),
+              icon: const Icon(Icons.chat_bubble_outline),
+              label: localization.text('chat')),
           BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_today_outlined), label: 'Calendar'),
+              icon: const Icon(Icons.person_outline),
+              label: localization.text('profile')),
+          BottomNavigationBarItem(
+              icon: const Icon(Icons.calendar_today_outlined),
+              label: localization.text('calendar')),
         ],
       ),
     );

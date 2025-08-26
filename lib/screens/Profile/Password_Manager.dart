@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
+// make sure your service is imported
 import '../auth/Forget_Password.dart';
 
 class PasswordManagerScreen extends StatefulWidget {
@@ -28,6 +30,8 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -37,7 +41,10 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
           icon: Icon(Icons.arrow_back, color: Colors.blue),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text('Password Manager', style: TextStyle(color: Colors.blue)),
+        title: Text(
+          locale.text("password_manager"),
+          style: TextStyle(color: Colors.blue),
+        ),
         centerTitle: true,
       ),
       body: LayoutBuilder(
@@ -52,8 +59,9 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Current Password field
-                    _buildCurrentPasswordField(),
+                    _buildCurrentPasswordField(locale),
                     SizedBox(height: 15),
+
                     // Forgot Password aligned to the right
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -68,13 +76,12 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
                             );
                           },
                           style: TextButton.styleFrom(
-                            padding: EdgeInsets.zero, // makes it look like a link
+                            padding: EdgeInsets.zero,
                             minimumSize: Size(0, 0),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
-
                           child: Text(
-                            'Forgot Password?',
+                            locale.text("forgot_password"),
                             style: TextStyle(color: Colors.blue),
                           ),
                         ),
@@ -85,7 +92,7 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
 
                     // New Password field
                     _buildLabeledPasswordField(
-                      'New Password',
+                      locale.text("new_password"),
                       newController,
                       _obscureNew,
                           () {
@@ -93,13 +100,14 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
                           _obscureNew = !_obscureNew;
                         });
                       },
+                      locale,
                     ),
 
                     SizedBox(height: 15),
 
                     // Confirm New Password field
                     _buildLabeledPasswordField(
-                      'Confirm New Password',
+                      locale.text("confirm_password"),
                       confirmController,
                       _obscureConfirm,
                           () {
@@ -107,6 +115,7 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
                           _obscureConfirm = !_obscureConfirm;
                         });
                       },
+                      locale,
                     ),
 
                     Spacer(),
@@ -126,7 +135,7 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
                           ),
                         ),
                         child: Text(
-                          'Change Password',
+                          locale.text("change_password"),
                           style: TextStyle(color: Colors.white, fontSize: 16),
                         ),
                       ),
@@ -142,11 +151,11 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
     );
   }
 
-  Widget _buildCurrentPasswordField() {
+  Widget _buildCurrentPasswordField(LocalizationService locale) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Current Password', style: TextStyle(color: Colors.black)),
+        Text(locale.text("current_password"), style: TextStyle(color: Colors.black)),
         SizedBox(height: 5),
         TextField(
           controller: currentController,
@@ -178,6 +187,7 @@ class _PasswordManagerScreenState extends State<PasswordManagerScreen> {
       TextEditingController controller,
       bool obscureText,
       VoidCallback toggle,
+      LocalizationService locale,
       ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

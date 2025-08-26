@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../HOME/Home.dart';
 import '../Notification_chat/Chat.dart';
 import '../Profile/Profile.dart';
@@ -6,7 +7,7 @@ import 'AllDoctor_Appointment.dart';
 import 'Canceled_Screen.dart';
 import 'Doctor_profile.dart'; // Doctor model
 import 'UPcomeing_Appointment.dart';
-
+import '../../Language/localization_service.dart';
 
 class CanceledAppointmentScreen extends StatefulWidget {
   final List<Doctor> doctors;
@@ -25,10 +26,11 @@ class _CanceledAppointmentScreenState extends State<CanceledAppointmentScreen> {
   @override
   Widget build(BuildContext context) {
     final doctors = widget.doctors;
+    final locale = Provider.of<LocalizationService>(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Canceled Appointments"),
+        title: Text(locale.text('canceled_appointments')), // ✅ localized
         centerTitle: true,
         backgroundColor: Colors.white,
       ),
@@ -41,9 +43,9 @@ class _CanceledAppointmentScreenState extends State<CanceledAppointmentScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                buildTabButton("Completed", 0),
-                buildTabButton("Upcoming", 1),
-                buildTabButton("Canceled", 2),
+                buildTabButton(locale.text('completed'), 0),
+                buildTabButton(locale.text('upcoming'), 1),
+                buildTabButton(locale.text('canceled'), 2),
               ],
             ),
           ),
@@ -104,11 +106,10 @@ class _CanceledAppointmentScreenState extends State<CanceledAppointmentScreen> {
                             ),
                             const SizedBox(height: 10),
 
-                            // ✅ Only Add Review
+                            // ✅ Cancel Button
                             SizedBox(
                               width: double.infinity,
-                              child: // Inside CanceledAppointmentScreen -> Cancel button
-                              ElevatedButton(
+                              child: ElevatedButton(
                                 onPressed: () {
                                   Navigator.push(
                                     context,
@@ -123,14 +124,12 @@ class _CanceledAppointmentScreenState extends State<CanceledAppointmentScreen> {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
-                                child: const Text(
-                                  "Cancel",
-                                  style: TextStyle(color: Colors.white),
+                                child: Text(
+                                  locale.text('cancel'), // ✅ localized
+                                  style: const TextStyle(color: Colors.white),
                                 ),
                               ),
-
                             ),
-
                           ],
                         ),
                       ),
@@ -143,7 +142,7 @@ class _CanceledAppointmentScreenState extends State<CanceledAppointmentScreen> {
         ],
       ),
 
-      // Bottom Navigation Bar (unchanged)
+      // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.blue,
         type: BottomNavigationBarType.fixed,
@@ -190,14 +189,15 @@ class _CanceledAppointmentScreenState extends State<CanceledAppointmentScreen> {
             );
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+        items: [
           BottomNavigationBarItem(
-              icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
+              icon: const Icon(Icons.home), label: locale.text('home')), // ✅
           BottomNavigationBarItem(
-              icon: Icon(Icons.person_outline), label: 'Profile'),
+              icon: const Icon(Icons.chat_bubble_outline), label: locale.text('chat')), // ✅
           BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_today_outlined), label: 'Calendar'),
+              icon: const Icon(Icons.person_outline), label: locale.text('profile')), // ✅
+          BottomNavigationBarItem(
+              icon: const Icon(Icons.calendar_today_outlined), label: locale.text('calendar')), // ✅
         ],
       ),
     );
@@ -213,14 +213,14 @@ class _CanceledAppointmentScreenState extends State<CanceledAppointmentScreen> {
             selectedTab = index;
           });
 
-          if (text == "Completed") {
+          if (index == 0) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
                 builder: (_) => DoctorScreen(doctors: widget.doctors),
               ),
             );
-          } else if (text == "Upcoming") {
+          } else if (index == 1) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(

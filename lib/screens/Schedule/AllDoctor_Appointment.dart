@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../HOME/Home.dart';
 import '../Notification_chat/Chat.dart';
 import '../Profile/Profile.dart';
 import 'Canceled-Appointment.dart';
 import 'Riews.dart';
 import 'UPcomeing_Appointment.dart';
-
-import 'Doctor_profile.dart'; // Doctor model
+import 'Doctor_profile.dart';
+import '../../Language/localization_service.dart';
 
 class DoctorScreen extends StatefulWidget {
   final List<Doctor> doctors;
@@ -22,11 +23,12 @@ class _DoctorScreenState extends State<DoctorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
     final doctors = widget.doctors;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("All Doctors"),
+        title: Text(locale.text('doctor_screen_title')),
         centerTitle: true,
         backgroundColor: Colors.white,
       ),
@@ -39,9 +41,9 @@ class _DoctorScreenState extends State<DoctorScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                buildTabButton("Completed", 0),
-                buildTabButton("Upcoming", 1),
-                buildTabButton("Canceled", 2),
+                buildTabButton(locale.text('doctor_tab_completed'), 0),
+                buildTabButton(locale.text('doctor_tab_upcoming'), 1),
+                buildTabButton(locale.text('doctor_tab_canceled'), 2),
               ],
             ),
           ),
@@ -120,7 +122,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                     ),
-                                    child: const Text("Re-Book"),
+                                    child: Text(locale.text('doctor_rebook')),
                                   ),
                                 ),
                                 const SizedBox(width: 10),
@@ -131,7 +133,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                                         context,
                                         MaterialPageRoute(
                                           builder: (_) => AddReviewScreen(
-                                            doctor: doc, // pass the selected doctor object
+                                            doctor: doc,
                                           ),
                                         ),
                                       );
@@ -142,13 +144,12 @@ class _DoctorScreenState extends State<DoctorScreen> {
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                     ),
-                                    child: const Text(
-                                      "Add Review",
-                                      style: TextStyle(color: Colors.blue),
+                                    child: Text(
+                                      locale.text('doctor_add_review'),
+                                      style: const TextStyle(color: Colors.blue),
                                     ),
                                   ),
                                 ),
-
                               ],
                             ),
                           ],
@@ -210,11 +211,11 @@ class _DoctorScreenState extends State<DoctorScreen> {
             );
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profile'),
-          BottomNavigationBarItem(icon: Icon(Icons.calendar_today_outlined), label: 'Calendar'),
+        items: [
+          BottomNavigationBarItem(icon: const Icon(Icons.home), label: locale.text('nav_home')),
+          BottomNavigationBarItem(icon: const Icon(Icons.chat_bubble_outline), label: locale.text('nav_chat')),
+          BottomNavigationBarItem(icon: const Icon(Icons.person_outline), label: locale.text('nav_profile')),
+          BottomNavigationBarItem(icon: const Icon(Icons.calendar_today_outlined), label: locale.text('nav_calendar')),
         ],
       ),
     );
@@ -231,14 +232,14 @@ class _DoctorScreenState extends State<DoctorScreen> {
           });
 
           // Navigate if Upcoming or Canceled
-          if (text == "Upcoming") {
+          if (text == context.read<LocalizationService>().text('doctor_tab_upcoming')) {
             Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (_) => UpcomingAppointmentScreen(doctors: widget.doctors),
               ),
             );
-          } else if (text == "Canceled") {
+          } else if (text == context.read<LocalizationService>().text('doctor_tab_canceled')) {
             Navigator.push(
               context,
               MaterialPageRoute(

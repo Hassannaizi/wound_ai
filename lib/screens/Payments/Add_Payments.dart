@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
+
 
 class PaymentScreen extends StatelessWidget {
   final double amount;
@@ -28,6 +31,8 @@ class PaymentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       body: Column(
         children: [
@@ -39,13 +44,12 @@ class PaymentScreen extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                // Centered column for title and amount
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text(
-                      "Payment",
-                      style: TextStyle(color: Colors.white, fontSize: 20),
+                    Text(
+                      lang.text("payment_title") ?? "Payment",
+                      style: const TextStyle(color: Colors.white, fontSize: 20),
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -57,7 +61,6 @@ class PaymentScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                // Back icon positioned on the left
                 Positioned(
                   left: 0,
                   child: IconButton(
@@ -68,7 +71,6 @@ class PaymentScreen extends StatelessWidget {
               ],
             ),
           ),
-
 
           // Doctor Info Card
           Card(
@@ -81,7 +83,6 @@ class PaymentScreen extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  // Placeholder avatar
                   CircleAvatar(
                     radius: 30,
                     backgroundColor: Colors.purple.shade200,
@@ -130,25 +131,25 @@ class PaymentScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: ListView(
                 children: [
-                  _buildDetailRow("Date / Hour", "$date / $time"),
-                  _buildDetailRow("Duration", duration),
-                  _buildDetailRow("Booking for", bookingFor),
+                  _buildDetailRow(lang.text("date_hour") ?? "Date / Hour", "$date / $time"),
+                  _buildDetailRow(lang.text("duration") ?? "Duration", duration),
+                  _buildDetailRow(lang.text("booking_for") ?? "Booking for", bookingFor),
                   const Divider(),
-                  _buildDetailRow("Amount", "\$${amount.toStringAsFixed(2)}"),
-                  _buildDetailRow("Total", "\$${amount.toStringAsFixed(2)}"),
+                  _buildDetailRow(lang.text("amount") ?? "Amount", "\$${amount.toStringAsFixed(2)}"),
+                  _buildDetailRow(lang.text("total") ?? "Total", "\$${amount.toStringAsFixed(2)}"),
                   const Divider(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text("Payment Method",
-                          style: TextStyle(fontWeight: FontWeight.bold)),
+                      Text(lang.text("payment_method") ?? "Payment Method",
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
                       Row(
                         children: [
                           Text(paymentMethod,
                               style: const TextStyle(color: Colors.blue)),
                           const SizedBox(width: 8),
                           TextButton(
-                              onPressed: () {}, child: const Text("Change"))
+                              onPressed: () {}, child: Text(lang.text("change") ?? "Change"))
                         ],
                       )
                     ],
@@ -167,7 +168,7 @@ class PaymentScreen extends StatelessWidget {
                 onPressed: () {
                   showDialog(
                     context: context,
-                    barrierDismissible: false, // force user to tap back
+                    barrierDismissible: false,
                     builder: (BuildContext context) {
                       return PaymentSuccessPopup(
                         doctorName: doctorName,
@@ -183,9 +184,9 @@ class PaymentScreen extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
                 ),
-                child: const Text(
-                  "Pay Now",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                child: Text(
+                  lang.text("pay_now") ?? "Pay Now",
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -223,16 +224,15 @@ class PaymentSuccessPopup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Get screen height
+    final lang = Provider.of<LocalizationService>(context);
+
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: screenHeight * 0.8, // max 80% of screen height
-        ),
+        constraints: BoxConstraints(maxHeight: screenHeight * 0.8),
         child: SingleChildScrollView(
           child: Container(
             padding: const EdgeInsets.all(16),
@@ -240,7 +240,6 @@ class PaymentSuccessPopup extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Top row with back/close button
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -252,17 +251,17 @@ class PaymentSuccessPopup extends StatelessWidget {
                 ),
                 const Icon(Icons.check_circle, color: Colors.white, size: 80),
                 const SizedBox(height: 16),
-                const Text(
-                  "Congratulations",
-                  style: TextStyle(
+                Text(
+                  lang.text("congratulations") ?? "Congratulations",
+                  style: const TextStyle(
                       color: Colors.white,
                       fontSize: 22,
                       fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  "Payment is Successful",
-                  style: TextStyle(color: Colors.white, fontSize: 16),
+                Text(
+                  lang.text("payment_successful") ?? "Payment is Successful",
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
                 ),
                 const SizedBox(height: 16),
                 Container(
@@ -273,10 +272,11 @@ class PaymentSuccessPopup extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        "You have successfully booked an appointment with",
+                      Text(
+                        lang.text("appointment_booked") ??
+                            "You have successfully booked an appointment with",
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white),
+                        style: const TextStyle(color: Colors.white),
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -310,7 +310,7 @@ class PaymentSuccessPopup extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12))),
                   onPressed: () => Navigator.pop(context),
-                  child: const Text("Back"),
+                  child: Text(lang.text("back") ?? "Back"),
                 ),
               ],
             ),

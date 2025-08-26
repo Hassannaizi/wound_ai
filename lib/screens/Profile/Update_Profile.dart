@@ -1,131 +1,180 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 
 class UpdateProfile extends StatefulWidget {
   const UpdateProfile({Key? key}) : super(key: key);
 
   @override
-  State<UpdateProfile> createState() => _ProfileScreenState();
+  State<UpdateProfile> createState() => _UpdateProfileState();
 }
 
-class _ProfileScreenState extends State<UpdateProfile> {
-  // Example controllers (you can load real user data here)
-  final TextEditingController nameController =
-  TextEditingController(text: "John Doe");
-  final TextEditingController phoneController =
-  TextEditingController(text: "+123 567 89000");
-  final TextEditingController emailController =
-  TextEditingController(text: "Johndoe@example.com");
-  final TextEditingController dobController =
-  TextEditingController(text: "DD / MM / YYYY");
+class _UpdateProfileState extends State<UpdateProfile> {
+  final _formKey = GlobalKey<FormState>();
+
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
+  final TextEditingController cityController = TextEditingController();
+
+  String gender = "male";
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text("Profile",
-            style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.white,
         elevation: 0,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.settings, color: Colors.blue),
-            onPressed: () {
-              // TODO: move to settings screen
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Settings tapped")),
-              );
-            },
-          ),
-        ],
+        backgroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.blue),
+        title: Text(
+          locale.text("update_profile"), // localized title
+          style: const TextStyle(
+              color: Colors.blue, fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            // Profile Image
-            Center(
-              child: Stack(
-                children: [
-                  const CircleAvatar(
-                    radius: 60,
-                    backgroundImage: AssetImage("assets/doc1.jpg"),
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    right: 0,
-                    child: InkWell(
-                      onTap: () {
-                        // TODO: implement image picker
-                      },
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.blue,
-                        ),
-                        padding: const EdgeInsets.all(8),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            children: [
+              // Profile Picture
+              Center(
+                child: Stack(
+                  children: [
+                    const CircleAvatar(
+                      radius: 60,
+                      backgroundImage: AssetImage("assets/images/profile.png"),
+                    ),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: CircleAvatar(
+                        radius: 18,
+                        backgroundColor: Colors.blue,
                         child: const Icon(Icons.camera_alt,
-                            color: Colors.white, size: 20),
+                            color: Colors.white, size: 18),
                       ),
                     ),
-                  )
+                  ],
+                ),
+              ),
+              const SizedBox(height: 30),
+
+              // Full Name
+              buildTextField(
+                  locale.text("profile_title"), nameController, Icons.person),
+
+              // Email
+              buildTextField(locale.text("email"), emailController, Icons.email),
+
+              // Phone
+              buildTextField(
+                  locale.text("phone_number"), phoneController, Icons.phone),
+
+              // City
+              buildTextField(locale.text("city"), cityController,
+                  Icons.location_city),
+
+              const SizedBox(height: 20),
+
+              // Gender
+              Text(
+                locale.text("gender"),
+                style:
+                const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: RadioListTile<String>(
+                      title: Text(locale.text("male")),
+                      value: "male",
+                      groupValue: gender,
+                      activeColor: Colors.blue,
+                      onChanged: (value) {
+                        setState(() {
+                          gender = value!;
+                        });
+                      },
+                    ),
+                  ),
+                  Expanded(
+                    child: RadioListTile<String>(
+                      title: Text(locale.text("female")),
+                      value: "female",
+                      groupValue: gender,
+                      activeColor: Colors.blue,
+                      onChanged: (value) {
+                        setState(() {
+                          gender = value!;
+                        });
+                      },
+                    ),
+                  ),
                 ],
               ),
-            ),
-            const SizedBox(height: 30),
 
-            // Profile Form Fields
-            buildTextField("Full Name", nameController),
-            buildTextField("Phone Number", phoneController),
-            buildTextField("Email", emailController),
-            buildTextField("Date of Birth", dobController),
+              const SizedBox(height: 30),
 
-            const SizedBox(height: 30),
-
-            // Update Button
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
+              // Save button
+              ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
-                  padding: const EdgeInsets.symmetric(vertical: 15),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                      borderRadius: BorderRadius.circular(8)),
                 ),
                 onPressed: () {
-                  // TODO: Save update logic
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text("Profile Updated")),
-                  );
+                  if (_formKey.currentState!.validate()) {
+                    // save logic
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(locale.text("profile_updated"))),
+                    );
+                  }
                 },
-                child: const Text(
-                  "Update Profile",
-                  style: TextStyle(fontSize: 16, color: Colors.white),
+                child: Text(
+                  locale.text("save"),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold),
                 ),
               ),
-            )
-          ],
+            ],
+          ),
         ),
       ),
-
-     
     );
   }
 
-  // Reusable TextField Builder
-  Widget buildTextField(String label, TextEditingController controller) {
+  Widget buildTextField(
+      String hint, TextEditingController controller, IconData icon) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: TextField(
+      padding: const EdgeInsets.only(bottom: 16.0),
+      child: TextFormField(
         controller: controller,
         decoration: InputDecoration(
-          labelText: label,
-          labelStyle: const TextStyle(color: Colors.black),
+          prefixIcon: Icon(icon, color: Colors.blue),
+          hintText: hint,
+          hintStyle: const TextStyle(color: Colors.grey),
+          filled: true,
+          fillColor: Colors.grey[100],
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide.none,
           ),
         ),
+        validator: (value) {
+          if (value == null || value.isEmpty) {
+            return "$hint is required";
+          }
+          return null;
+        },
       ),
     );
   }

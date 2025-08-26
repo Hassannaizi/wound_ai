@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
+import '../Schedule/Doctor_Appointment.dart';
 import 'Favarite_Services.dart';
 import 'Female_Doctor.dart';
 import '../HOME/Home.dart';
 import 'Male_Doctor.dart';
 import 'Rating_doctor.dart';
-import 'doctor_info.dart'; // Doctor model
+import 'doctor_info.dart';
 
 class Favorite_DoctorScreen extends StatefulWidget {
   final List<Doctor> doctors;
@@ -26,12 +29,12 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = Provider.of<LocalizationService>(context);
     final favoriteDoctors =
     filteredDoctors.where((doc) => doc.isFavorite).toList();
 
     return Scaffold(
       backgroundColor: Colors.white,
-
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 1,
@@ -41,14 +44,16 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Favorite",
+          loc.text('favorite'),
           style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
         ),
         actions: [
-          IconButton(icon: Icon(Icons.search, color: Colors.blue), onPressed: () {}),
+          IconButton(
+            icon: Icon(Icons.search, color: Colors.blue),
+            onPressed: () {},
+          ),
         ],
       ),
-
       body: Column(
         children: [
           // Horizontal Sort / Filter Bar
@@ -59,15 +64,10 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
               child: Row(
                 children: [
                   Text(
-                    "Sort by",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
+                    loc.text('sort_by'),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
                   ),
                   SizedBox(width: 8),
-
-                  // Sort A->Z Button
                   ElevatedButton.icon(
                     onPressed: () {
                       setState(() {
@@ -75,7 +75,7 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                       });
                     },
                     icon: Icon(Icons.sort_by_alpha, color: Colors.white),
-                    label: Text("A → Z"),
+                    label: Text(loc.text('sort_a_z')),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
                       shape: RoundedRectangleBorder(
@@ -84,7 +84,6 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                     ),
                   ),
                   SizedBox(width: 8),
-
                   // ⭐ Rating Doctors Screen
                   IconButton(
                     icon: Icon(Icons.star, color: Colors.blue),
@@ -98,7 +97,6 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                       );
                     },
                   ),
-
                   // ❤️ Favorite Doctors Screen
                   IconButton(
                     icon: Icon(Icons.favorite, color: Colors.blue),
@@ -115,7 +113,6 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                       );
                     },
                   ),
-
                   // 👨 Male Doctors Screen
                   IconButton(
                     icon: Icon(Icons.male, color: Colors.blue),
@@ -132,7 +129,6 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                       );
                     },
                   ),
-
                   // 👩 Female Doctors Screen
                   IconButton(
                     icon: Icon(Icons.female, color: Colors.blue),
@@ -158,7 +154,6 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
           Padding(
             padding: const EdgeInsets.all(12.0),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Expanded(
                   child: ElevatedButton(
@@ -170,8 +165,8 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                     ),
-                    child:
-                    Text("Doctors", style: TextStyle(color: Colors.white)),
+                    child: Text(loc.text('doctors_title'),
+                        style: TextStyle(color: Colors.white)),
                   ),
                 ),
                 SizedBox(width: 12),
@@ -181,12 +176,13 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => Doctor_service(doctors: favoriteDoctors),
+                          builder: (context) =>
+                              Doctor_service(doctors: favoriteDoctors),
                         ),
                       );
                     },
-                    child:
-                    Text("Services", style: TextStyle(color: Colors.white)),
+                    child: Text(loc.text('services'), // add 'services' key in your en/fr maps
+                        style: TextStyle(color: Colors.white)),
                   ),
                 ),
               ],
@@ -195,7 +191,11 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
 
           // Doctors List
           Expanded(
-            child: ListView.builder(
+            child: favoriteDoctors.isEmpty
+                ? Center(
+              child: Text(loc.text('no_favorite_doctors')),
+            )
+                : ListView.builder(
               itemCount: favoriteDoctors.length,
               itemBuilder: (context, index) {
                 final doc = favoriteDoctors[index];
@@ -213,8 +213,7 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                       children: [
                         // Professional Doctor Label
                         Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 4),
+                          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
                             color: Colors.orange.shade100,
                             borderRadius: BorderRadius.circular(8),
@@ -224,7 +223,7 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                               Icon(Icons.lightbulb, size: 16, color: Colors.orange),
                               SizedBox(width: 4),
                               Text(
-                                "Professional Doctor",
+                                loc.text('professional_doctor'), // add this key
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -234,9 +233,7 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                             ],
                           ),
                         ),
-
                         SizedBox(height: 12),
-
                         // Doctor Info Container
                         Container(
                           padding: EdgeInsets.all(12),
@@ -255,16 +252,12 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      doc.name,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.blue),
-                                    ),
-                                    Text(
-                                      doc.specialty,
-                                      style: TextStyle(color: Colors.black54),
-                                    ),
+                                    Text(doc.name,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.blue)),
+                                    Text(doc.specialty,
+                                        style: TextStyle(color: Colors.black54)),
                                   ],
                                 ),
                               ),
@@ -284,19 +277,22 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
                             ],
                           ),
                         ),
-
                         SizedBox(height: 12),
-
-                        // Centered Make Appointment Button
                         Center(
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => AppointmentScreen(doctor: doc), // pass doctor object
+                                ),
+                              );
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.blue,
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 24, vertical: 12),
+                              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                             ),
-                            child: Text("Make Appointment"),
+                            child: Text(loc.text('make_appointment')),
                           ),
                         ),
                       ],
@@ -308,7 +304,6 @@ class _FavoriteScreenState extends State<Favorite_DoctorScreen> {
           ),
         ],
       ),
-
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.blue,

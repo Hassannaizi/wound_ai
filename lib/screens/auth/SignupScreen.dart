@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 import '../Profile/Privacy&Policy.dart';
 import 'LoginScreen.dart';
 
@@ -28,6 +30,8 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LocalizationService>(context); // Get current language
+
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: true,
@@ -41,7 +45,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 context, MaterialPageRoute(builder: (_) => LoginScreen()));
           },
         ),
-        title: Text('New Account', style: TextStyle(color: Colors.blue)),
+        title: Text(lang.text('signup_title'), style: TextStyle(color: Colors.blue)),
         centerTitle: true,
       ),
       body: LayoutBuilder(
@@ -59,20 +63,20 @@ class _SignupScreenState extends State<SignupScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          _buildLabeledField('Full Name', nameController, 'Enter full name'),
-                          _buildLabeledField('Email', emailController, 'Enter your email'),
-                          _buildLabeledField('Mobile Number', mobileController, 'Enter mobile number'),
+                          _buildLabeledField(lang.text('full_name'), nameController, lang.text('full_name_hint')),
+                          _buildLabeledField(lang.text('email'), emailController, lang.text('email_hint_signup')),
+                          _buildLabeledField(lang.text('mobile_number'), mobileController, lang.text('mobile_hint')),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Password', style: TextStyle(color: Colors.black)),
+                              Text(lang.text('password'), style: TextStyle(color: Colors.black)),
                               SizedBox(height: 5),
                               TextField(
                                 controller: passwordController,
                                 obscureText: _obscurePassword,
                                 textAlign: TextAlign.left,
                                 decoration: InputDecoration(
-                                  hintText: 'Enter password',
+                                  hintText: lang.text('password_hint_signup'),
                                   hintStyle: TextStyle(color: Colors.blue),
                                   contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
                                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(25)),
@@ -91,7 +95,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               ),
                             ],
                           ),
-                          _buildLabeledField('Date of Birth', dobController, 'DD/MM/YY'),
+                          _buildLabeledField(lang.text('dob'), dobController, lang.text('dob_hint')),
                         ],
                       ),
                     ),
@@ -99,7 +103,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('By continuing, you agree to', style: TextStyle(color: Colors.black)),
+                        Text(lang.text('terms'), style: TextStyle(color: Colors.black)),
                         InkWell(
                           onTap: () {
                             Navigator.push(
@@ -107,12 +111,11 @@ class _SignupScreenState extends State<SignupScreen> {
                               MaterialPageRoute(builder: (context) => const PrivacyPolicyScreen()),
                             );
                           },
-                          child: const Text(
-                            'Terms of Use & Privacy Policy',
+                          child: Text(
+                            lang.text('terms_link'),
                             style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline),
                           ),
                         ),
-
                         SizedBox(height: 15),
                         SizedBox(
                           width: double.infinity,
@@ -123,11 +126,11 @@ class _SignupScreenState extends State<SignupScreen> {
                               backgroundColor: Colors.blue,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                             ),
-                            child: Text('Sign Up', style: TextStyle(color: Colors.white, fontSize: 16)),
+                            child: Text(lang.text('signup_btn'), style: TextStyle(color: Colors.white, fontSize: 16)),
                           ),
                         ),
                         SizedBox(height: 10),
-                        Center(child: Text('or signup with', style: TextStyle(color: Colors.black, fontSize: 14))),
+                        Center(child: Text(lang.text('or_signup_with'), style: TextStyle(color: Colors.black, fontSize: 14))),
                         SizedBox(height: 10),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -141,14 +144,14 @@ class _SignupScreenState extends State<SignupScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text('Already have an account? ', style: TextStyle(color: Colors.black)),
+                            Text(lang.text('already_account'), style: TextStyle(color: Colors.black)),
                             TextButton(
                               onPressed: () {
                                 Navigator.pushReplacement(
                                     context,
                                     MaterialPageRoute(builder: (_) => LoginScreen()));
                               },
-                              child: Text('Log in', style: TextStyle(color: Colors.blue)),
+                              child: Text(lang.text('login_btn_signup'), style: TextStyle(color: Colors.blue)),
                             ),
                           ],
                         ),

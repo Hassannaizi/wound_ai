@@ -1,35 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../HOME/Home.dart';
 import '../Notification_chat/Chat.dart';
 import '../Profile/Profile.dart';
 import 'Doctor_profile.dart'; // Doctor model
+import '../../Language/localization_service.dart';
 
 class CancelAppointmentScreen extends StatefulWidget {
   final Doctor doctor;
 
-  const CancelAppointmentScreen({Key? key, required this.doctor}) : super(key: key);
+  const CancelAppointmentScreen({Key? key, required this.doctor})
+      : super(key: key);
 
   @override
-  State<CancelAppointmentScreen> createState() => _CancelAppointmentScreenState();
+  State<CancelAppointmentScreen> createState() =>
+      _CancelAppointmentScreenState();
 }
 
 class _CancelAppointmentScreenState extends State<CancelAppointmentScreen> {
   String? _selectedReason;
   final TextEditingController _reasonController = TextEditingController();
 
-  final List<String> reasons = [
-    "Rescheduling",
-    "Weather conditions",
-    "Unexpected work",
-    "Others",
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
+    final List<String> reasons = [
+      locale.text('reason_reschedule'),
+      locale.text('reason_weather'),
+      locale.text('reason_work'),
+      locale.text('reason_other'),
+    ];
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Cancel Appointment",
-            style: TextStyle(color: Colors.blue)),
+        title: Text(locale.text('cancel_appointment'),
+            style: const TextStyle(color: Colors.blue)),
         centerTitle: true,
         backgroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.blue),
@@ -40,20 +46,20 @@ class _CancelAppointmentScreenState extends State<CancelAppointmentScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             const SizedBox(height: 20),
 
-            const Text(
-              "Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
-                  "sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-              style: TextStyle(color: Colors.black87),
+            Text(
+              locale.text('cancel_info_text'),
+              style: const TextStyle(color: Colors.black87),
             ),
             const SizedBox(height: 20),
 
-            // Reasons
-            const Text("Reason for cancellation",
-                style: TextStyle(fontWeight: FontWeight.bold)),
+            Text(
+              locale.text('reason_for_cancellation'),
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 10),
+
             ...reasons.map((reason) {
               return RadioListTile<String>(
                 title: Text(reason),
@@ -68,13 +74,12 @@ class _CancelAppointmentScreenState extends State<CancelAppointmentScreen> {
               );
             }),
 
-            // Textbox
             const SizedBox(height: 10),
             TextField(
               controller: _reasonController,
               maxLines: 3,
               decoration: InputDecoration(
-                hintText: "Enter your reason here...",
+                hintText: locale.text('enter_reason_hint'),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -83,19 +88,23 @@ class _CancelAppointmentScreenState extends State<CancelAppointmentScreen> {
 
             const Spacer(),
 
-            // Cancel Appointment button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () {
-                  if (_selectedReason != null || _reasonController.text.isNotEmpty) {
+                  if (_selectedReason != null ||
+                      _reasonController.text.isNotEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Appointment canceled successfully")),
+                      SnackBar(
+                        content: Text(locale.text('cancel_success')),
+                      ),
                     );
                     Navigator.pop(context);
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Please select or enter a reason")),
+                      SnackBar(
+                        content: Text(locale.text('cancel_select_reason')),
+                      ),
                     );
                   }
                 },
@@ -106,15 +115,16 @@ class _CancelAppointmentScreenState extends State<CancelAppointmentScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: const Text("Cancel Appointment",
-                    style: TextStyle(color: Colors.white, fontSize: 16)),
+                child: Text(
+                  locale.text('cancel_appointment'),
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                ),
               ),
             ),
           ],
         ),
       ),
 
-      // 👉 Bottom Navigation
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.blue,
         type: BottomNavigationBarType.fixed,
@@ -158,14 +168,18 @@ class _CancelAppointmentScreenState extends State<CancelAppointmentScreen> {
             );
           }
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+        items: [
           BottomNavigationBarItem(
-              icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
+              icon: const Icon(Icons.home), label: locale.text('home')),
           BottomNavigationBarItem(
-              icon: Icon(Icons.person_outline), label: 'Profile'),
+              icon: const Icon(Icons.chat_bubble_outline),
+              label: locale.text('chat')),
           BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_today_outlined), label: 'Calendar'),
+              icon: const Icon(Icons.person_outline),
+              label: locale.text('profile')),
+          BottomNavigationBarItem(
+              icon: const Icon(Icons.calendar_today_outlined),
+              label: locale.text('calendar')),
         ],
       ),
     );

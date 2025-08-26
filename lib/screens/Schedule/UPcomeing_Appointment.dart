@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../HOME/Home.dart';
 import 'AllDoctor_Appointment.dart';
 import 'Doctor_profile.dart'; // Doctor model
 import 'Canceled-Appointment.dart';
+import '../../Language/localization_service.dart';
 
 class UpcomingAppointmentScreen extends StatefulWidget {
   final List<Doctor> doctors;
@@ -21,10 +23,11 @@ class _UpcomingAppointmentScreenState
   @override
   Widget build(BuildContext context) {
     final doctors = widget.doctors;
+    final locale = Provider.of<LocalizationService>(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Upcoming Appointments"),
+        title: Text(locale.text('upcoming_appointments')),
         centerTitle: true,
         backgroundColor: Colors.white,
       ),
@@ -36,9 +39,9 @@ class _UpcomingAppointmentScreenState
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                buildTabButton("Completed", 0),
-                buildTabButton("Upcoming", 1),
-                buildTabButton("Canceled", 2),
+                buildTabButton(locale.text('completed'), 0),
+                buildTabButton(locale.text('upcoming'), 1),
+                buildTabButton(locale.text('canceled'), 2),
               ],
             ),
           ),
@@ -103,23 +106,23 @@ class _UpcomingAppointmentScreenState
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Row(
-                            children: const [
-                              Icon(Icons.calendar_today,
+                            children: [
+                              const Icon(Icons.calendar_today,
                                   size: 14, color: Colors.blue),
-                              SizedBox(width: 4),
-                              Text("Wed, 21 Aug",
-                                  style: TextStyle(
+                              const SizedBox(width: 4),
+                              Text(locale.text('appointment_date'),
+                                  style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w500)),
                             ],
                           ),
                           Row(
-                            children: const [
-                              Icon(Icons.access_time,
+                            children: [
+                              const Icon(Icons.access_time,
                                   size: 14, color: Colors.green),
-                              SizedBox(width: 4),
-                              Text("10:00 AM - 11:00 AM",
-                                  style: TextStyle(
+                              const SizedBox(width: 4),
+                              Text(locale.text('appointment_time'),
+                                  style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w500)),
                             ],
@@ -145,8 +148,8 @@ class _UpcomingAppointmentScreenState
                                 borderRadius: BorderRadius.circular(8),
                               ),
                             ),
-                            child: const Text("Details",
-                                style: TextStyle(fontSize: 13)),
+                            child: Text(locale.text('details'),
+                                style: const TextStyle(fontSize: 13)),
                           ),
                           Row(
                             children: [
@@ -189,14 +192,15 @@ class _UpcomingAppointmentScreenState
             selectedTab = index;
           });
 
-          if (text == "Completed") {
+          if (text == context.read<LocalizationService>().text('completed')) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
                 builder: (_) => DoctorScreen(doctors: widget.doctors),
               ),
             );
-          } else if (text == "Canceled") {
+          } else if (text ==
+              context.read<LocalizationService>().text('canceled')) {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(

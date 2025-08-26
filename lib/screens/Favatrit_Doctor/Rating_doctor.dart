@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 import 'Favarite_Doctor.dart';
 import 'Female_Doctor.dart';
 import '../HOME/Home.dart'; // Doctor model
 import 'Male_Doctor.dart';
 import 'doctor_info.dart';
+
 
 class RatingScreen extends StatefulWidget {
   final List<Doctor> doctors;
@@ -20,13 +23,15 @@ class _RatingScreenState extends State<RatingScreen> {
   @override
   void initState() {
     super.initState();
-    // Filter only rated doctors
     ratedDoctors = widget.doctors.where((doc) => doc.rating > 0).toList();
     filteredDoctors = List.from(ratedDoctors);
   }
 
   @override
   Widget build(BuildContext context) {
+    // Access current language from LocalizationService
+    final loc = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -38,7 +43,7 @@ class _RatingScreenState extends State<RatingScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Rating",
+          loc.text("rating"), // <-- localized
           style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
         ),
       ),
@@ -53,15 +58,13 @@ class _RatingScreenState extends State<RatingScreen> {
               child: Row(
                 children: [
                   Text(
-                    "Sort by",
+                    loc.text("sort_by"),
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
                     ),
                   ),
                   SizedBox(width: 8),
-
-                  // Sort A->Z Button
                   ElevatedButton.icon(
                     onPressed: () {
                       setState(() {
@@ -69,7 +72,7 @@ class _RatingScreenState extends State<RatingScreen> {
                       });
                     },
                     icon: Icon(Icons.sort_by_alpha, color: Colors.white),
-                    label: Text("A → Z"),
+                    label: Text(loc.text("a_to_z")),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
                       shape: RoundedRectangleBorder(
@@ -78,22 +81,19 @@ class _RatingScreenState extends State<RatingScreen> {
                     ),
                   ),
                   SizedBox(width: 8),
-
-                  // ⭐ Rating Doctors Screen
+                  // ⭐ Rating
                   IconButton(
                     icon: Icon(Icons.star, color: Colors.blue),
                     onPressed: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              RatingScreen(doctors: filteredDoctors),
+                          builder: (_) => RatingScreen(doctors: filteredDoctors),
                         ),
                       );
                     },
                   ),
-
-                  // ❤️ Favorite Doctors Screen
+                  // ❤️ Favorite
                   IconButton(
                     icon: Icon(Icons.favorite, color: Colors.blue),
                     onPressed: () {
@@ -109,8 +109,7 @@ class _RatingScreenState extends State<RatingScreen> {
                       );
                     },
                   ),
-
-                  // 👨 Male Doctors Screen
+                  // 👨 Male
                   IconButton(
                     icon: Icon(Icons.male, color: Colors.blue),
                     onPressed: () {
@@ -126,8 +125,7 @@ class _RatingScreenState extends State<RatingScreen> {
                       );
                     },
                   ),
-
-                  // 👩 Female Doctors Screen
+                  // 👩 Female
                   IconButton(
                     icon: Icon(Icons.female, color: Colors.blue),
                     onPressed: () {
@@ -157,125 +155,100 @@ class _RatingScreenState extends State<RatingScreen> {
                 final doc = filteredDoctors[index];
                 return Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      // Main Container
-                  Container(
-                  padding: EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.blue.shade50,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    children: [
-                      // Top Row: Professional Doctor label + star
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: Colors.orange.shade100,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(Icons.lightbulb, size: 16, color: Colors.orange),
-                                SizedBox(width: 4),
-                                Text(
-                                  "Professional Doctor",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.orange.shade800,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Icon(Icons.star, color: Colors.orange),
-                        ],
-                      ),
-
-                      SizedBox(height: 12), // spacing after top row
-
-                      // Row with image, name, subtitle
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            backgroundImage: AssetImage(doc.image),
-                            radius: 30,
-                          ),
-                          SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  doc.name,
-                                  style: TextStyle(
-                                      color: Colors.blue,
+                  child: Container(
+                    padding: EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.blue.shade50,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      children: [
+                        // Top Row: Professional Doctor label + star
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: Colors.orange.shade100,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.lightbulb, size: 16, color: Colors.orange),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    loc.text("professional_doctor"),
+                                    style: TextStyle(
+                                      fontSize: 12,
                                       fontWeight: FontWeight.bold,
-                                      fontSize: 16),
-                                ),
-                                SizedBox(height: 4),
-                                Text(
-                                  doc.specialty,
-                                  style: TextStyle(color: Colors.black54, fontSize: 14),
-                                ),
-                              ],
+                                      color: Colors.orange.shade800,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-
-                      SizedBox(height: 10),
-
-                      // Row with Info button and 4 icons
-                      Row(
-                        children: [
-                          ElevatedButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => DoctorInfoScreen(doctor: doc),
-                                ),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue,
-                              padding: EdgeInsets.symmetric(horizontal: 16),
+                            Icon(Icons.star, color: Colors.orange),
+                          ],
+                        ),
+                        SizedBox(height: 12),
+                        // Row with image, name, subtitle
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              backgroundImage: AssetImage(doc.image),
+                              radius: 30,
                             ),
-                            child: Text("Info", style: TextStyle(color: Colors.white)),
-                          ),
-
-                          SizedBox(width: 8),
-                          IconButton(
-                            icon: Icon(Icons.calendar_today, color: Colors.blue),
-                            onPressed: () {},
-                          ),
-                          IconButton(
-                            icon: Icon(Icons.info_outline, color: Colors.blue),
-                            onPressed: () {},
-                          ),
-                          IconButton(
-                            icon: Icon(Icons.help_outline, color: Colors.blue),
-                            onPressed: () {},
-                          ),
-                          IconButton(
-                            icon: Icon(Icons.favorite, color: Colors.blue),
-                            onPressed: () {},
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-
-
-                ),
-                    ],
+                            SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    doc.name,
+                                    style: TextStyle(
+                                        color: Colors.blue,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16),
+                                  ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    doc.specialty,
+                                    style: TextStyle(color: Colors.black54, fontSize: 14),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        // Info button + icons
+                        Row(
+                          children: [
+                            ElevatedButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => DoctorInfoScreen(doctor: doc),
+                                  ),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.blue,
+                                padding: EdgeInsets.symmetric(horizontal: 16),
+                              ),
+                              child: Text(loc.text("info"), style: TextStyle(color: Colors.white)),
+                            ),
+                            SizedBox(width: 8),
+                            IconButton(icon: Icon(Icons.calendar_today, color: Colors.blue), onPressed: () {}),
+                            IconButton(icon: Icon(Icons.info_outline, color: Colors.blue), onPressed: () {}),
+                            IconButton(icon: Icon(Icons.help_outline, color: Colors.blue), onPressed: () {}),
+                            IconButton(icon: Icon(Icons.favorite, color: Colors.blue), onPressed: () {}),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },

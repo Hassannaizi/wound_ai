@@ -30,7 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
             // Center text
             Center(
               child: Text(
-                'Wound AI',
+                ' P&C',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 40,
@@ -45,10 +45,10 @@ class _SplashScreenState extends State<SplashScreen> {
               right: 0,
               child: Center(
                 child: Text(
-                  'Woltrio',
+                  'Powered By Woltrio',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 20,
+                    fontSize: 30,
                   ),
                 ),
               ),

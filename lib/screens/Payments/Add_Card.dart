@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 import 'Add_Payments.dart';
+
 
 class AddCardScreen extends StatelessWidget {
   const AddCardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "Add Card",
-          style: TextStyle(color: Colors.blue),
+        title: Text(
+          locale.text('add_card_title'),
+          style: const TextStyle(color: Colors.blue),
         ),
         backgroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.black),
@@ -43,8 +47,8 @@ class AddCardScreen extends StatelessWidget {
             TextField(
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
-                labelText: "Card Number",
-                hintText: "1234 5678 9012 3456",
+                labelText: locale.text('card_number'),
+                hintText: locale.text('card_number_hint'),
                 filled: true,
                 fillColor: Colors.grey.shade200,
                 border: OutlineInputBorder(
@@ -58,8 +62,8 @@ class AddCardScreen extends StatelessWidget {
             // Card Holder Name
             TextField(
               decoration: InputDecoration(
-                labelText: "Card Holder Name",
-                hintText: "Alice Smith",
+                labelText: locale.text('card_holder_name'),
+                hintText: locale.text('card_holder_name_hint'),
                 filled: true,
                 fillColor: Colors.grey.shade200,
                 border: OutlineInputBorder(
@@ -77,8 +81,8 @@ class AddCardScreen extends StatelessWidget {
                   child: TextField(
                     keyboardType: TextInputType.datetime,
                     decoration: InputDecoration(
-                      labelText: "Expiry Date",
-                      hintText: "09/28",
+                      labelText: locale.text('expiry_date'),
+                      hintText: locale.text('expiry_date_hint'),
                       filled: true,
                       fillColor: Colors.grey.shade200,
                       border: OutlineInputBorder(
@@ -93,8 +97,8 @@ class AddCardScreen extends StatelessWidget {
                   child: TextField(
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                      labelText: "CVV",
-                      hintText: "123",
+                      labelText: locale.text('cvv'),
+                      hintText: locale.text('cvv_hint'),
                       filled: true,
                       fillColor: Colors.grey.shade200,
                       border: OutlineInputBorder(
@@ -111,10 +115,8 @@ class AddCardScreen extends StatelessWidget {
             // Save Button
             SizedBox(
               width: double.infinity,
-              child: // Example button in your previous screen
-              ElevatedButton(
+              child: ElevatedButton(
                 onPressed: () {
-                  // Navigate to PaymentScreen and pass data
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -133,9 +135,8 @@ class AddCardScreen extends StatelessWidget {
                     ),
                   );
                 },
-                child: const Text("Save Card"),
-              )
-
+                child: Text(locale.text('save_card')),
+              ),
             ),
           ],
         ),

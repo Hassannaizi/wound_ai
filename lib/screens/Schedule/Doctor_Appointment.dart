@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'AllDoctor_Appointment.dart';
 import '../HOME/Home.dart';
 import 'AppointmentDetailsScreen.dart';
+import '../../Language/localization_service.dart';
 
 class AppointmentScreen extends StatefulWidget {
   final Doctor doctor;
@@ -17,12 +19,12 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
   int selectedDayIndex = 0;
   DateTime? selectedDate;
 
-  final List<String> monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+  List<String> monthKeys = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december"
   ];
 
-  final List<String> weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  List<String> weekDayKeys = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
   List<String> timeSlots = [
     "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM",
@@ -31,23 +33,25 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
   ];
   String? selectedTime;
 
-  String selectedPatient = "Yourself";
+  String selectedPatient = "yourself"; // key
   TextEditingController nameController = TextEditingController();
   TextEditingController ageController = TextEditingController();
-  String gender = "Male";
+  String gender = "male"; // key
   TextEditingController problemController = TextEditingController();
 
   Map<String, dynamic> appointmentData = {};
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
         backgroundColor: Colors.blue,
         title: Text(
-          "${widget.doctor.name}",
+          widget.doctor.name,
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20),
         ),
         actions: [
@@ -77,7 +81,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                       ),
                       child: Column(
                         children: [
-                          // Month selector with arrows
+                          // Month selector
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -95,7 +99,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                                   12,
                                       (index) => DropdownMenuItem(
                                     value: index + 1,
-                                    child: Text(monthNames[index]),
+                                    child: Text(locale.text(monthKeys[index])),
                                   ),
                                 ),
                                 onChanged: (month) {
@@ -117,7 +121,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                             ],
                           ),
                           SizedBox(height: 12),
-                          // Day selector carousel
+                          // Day selector
                           Row(
                             children: [
                               IconButton(
@@ -154,7 +158,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                                           child: Column(
                                             children: [
                                               Text(
-                                                weekDays[(dayDate.weekday - 1) % 7],
+                                                locale.text(weekDayKeys[(dayDate.weekday - 1) % 7]),
                                                 style: TextStyle(
                                                   color: isSelected ? Colors.white : Colors.black87,
                                                   fontWeight: FontWeight.bold,
@@ -193,7 +197,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                     SizedBox(height: 20),
 
                     // --- Available Time
-                    Text("Available Time", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    Text(locale.text("available_time"), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     SizedBox(height: 8),
                     GridView.builder(
                       shrinkWrap: true,
@@ -233,7 +237,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                     SizedBox(height: 12),
 
                     // --- Patient Details
-                    Text("Patient Details", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    Text(locale.text("patient_details"), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     SizedBox(height: 12),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -241,32 +245,32 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                         ElevatedButton(
                           onPressed: () {
                             setState(() {
-                              selectedPatient = "Yourself";
+                              selectedPatient = "yourself";
                             });
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: selectedPatient == "Yourself" ? Colors.blue : Colors.grey.shade300,
+                            backgroundColor: selectedPatient == "yourself" ? Colors.blue : Colors.grey.shade300,
                           ),
                           child: Text(
-                            "Yourself",
+                            locale.text("yourself"),
                             style: TextStyle(
-                              color: selectedPatient == "Yourself" ? Colors.white : Colors.black87,
+                              color: selectedPatient == "yourself" ? Colors.white : Colors.black87,
                             ),
                           ),
                         ),
                         ElevatedButton(
                           onPressed: () {
                             setState(() {
-                              selectedPatient = "Other Person";
+                              selectedPatient = "other_person";
                             });
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: selectedPatient == "Other Person" ? Colors.blue : Colors.grey.shade300,
+                            backgroundColor: selectedPatient == "other_person" ? Colors.blue : Colors.grey.shade300,
                           ),
                           child: Text(
-                            "Other Person",
+                            locale.text("other_person"),
                             style: TextStyle(
-                              color: selectedPatient == "Other Person" ? Colors.white : Colors.black87,
+                              color: selectedPatient == "other_person" ? Colors.white : Colors.black87,
                             ),
                           ),
                         ),
@@ -275,18 +279,18 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                     SizedBox(height: 12),
                     TextField(
                       controller: nameController,
-                      decoration: InputDecoration(labelText: "Name", border: OutlineInputBorder()),
+                      decoration: InputDecoration(labelText: locale.text("name"), border: OutlineInputBorder()),
                     ),
                     SizedBox(height: 12),
                     TextField(
                       controller: ageController,
-                      decoration: InputDecoration(labelText: "Age", border: OutlineInputBorder()),
+                      decoration: InputDecoration(labelText: locale.text("age"), border: OutlineInputBorder()),
                     ),
                     SizedBox(height: 12),
                     Row(
                       children: [
                         Radio<String>(
-                          value: "Male",
+                          value: "male",
                           groupValue: gender,
                           onChanged: (value) {
                             setState(() {
@@ -294,9 +298,9 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                             });
                           },
                         ),
-                        Text("Male"),
+                        Text(locale.text("male")),
                         Radio<String>(
-                          value: "Female",
+                          value: "female",
                           groupValue: gender,
                           onChanged: (value) {
                             setState(() {
@@ -304,9 +308,9 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                             });
                           },
                         ),
-                        Text("Female"),
+                        Text(locale.text("female")),
                         Radio<String>(
-                          value: "Other",
+                          value: "other",
                           groupValue: gender,
                           onChanged: (value) {
                             setState(() {
@@ -314,19 +318,19 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                             });
                           },
                         ),
-                        Text("Other"),
+                        Text(locale.text("other")),
                       ],
                     ),
                     SizedBox(height: 12),
                     Divider(color: Colors.blue, thickness: 2),
                     SizedBox(height: 12),
-                    Text("Describe Your Problem", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    Text(locale.text("describe_problem"), style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                     SizedBox(height: 8),
                     TextField(
                       controller: problemController,
                       maxLines: 5,
                       decoration: InputDecoration(
-                        hintText: "Enter problem details...",
+                        hintText: locale.text("problem_hint"),
                         border: OutlineInputBorder(),
                       ),
                     ),
@@ -358,7 +362,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                             ),
                           );
                         },
-                        child: Text("Save Appointment"),
+                        child: Text(locale.text("save_appointment")),
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.symmetric(horizontal: 40, vertical: 14),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

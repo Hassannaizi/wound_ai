@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:wound_buddy_new/Language/localization_service.dart';
 
 import '../Schedule/AllDoctor_Appointment.dart';
 import '../Favatrit_Doctor/_Doctor.dart';
@@ -8,7 +10,6 @@ import '../Notification_chat/Notification.dart';
 import '../Profile/Profile.dart';
 import '../Profile/Setting.dart';
 
-
 class Doctor {
   final String name;
   final String specialty;
@@ -16,7 +17,7 @@ class Doctor {
   final double rating;
   final int reviews;
   final List<Map<String, String>> appointments;
-  bool isFavorite; // ✅ NEW
+  bool isFavorite;
   final String gender;
 
   Doctor({
@@ -27,7 +28,7 @@ class Doctor {
     required this.reviews,
     required this.appointments,
     required this.gender,
-    this.isFavorite = false, // default not favorite
+    this.isFavorite = false,
   });
 }
 
@@ -41,9 +42,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
   int selectedDoctorIndex = 0;
   String searchQuery = "";
 
-  List<String> days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   List<int> dates = [9, 10, 11, 12, 13, 14];
-
 
   List<Doctor> doctors = [
     Doctor(
@@ -52,7 +51,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
       image: 'assets/doc1.jpg',
       rating: 5,
       reviews: 60,
-      gender: "Female",   // ✅ add gender
+      gender: "Female",
       appointments: [
         {'time': '9 AM', 'description': 'Treatment and prevention of skin and photodermatitis.'},
         {'time': '11 AM', 'description': 'Dermato-Endocrinology'},
@@ -64,7 +63,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
       image: 'assets/doc2.jpg',
       rating: 4.5,
       reviews: 40,
-      gender: "Male",   // ✅ add gender
+      gender: "Male",
       appointments: [
         {'time': '10 AM', 'description': 'Genetic skin analysis.'},
       ],
@@ -75,7 +74,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
       image: 'assets/doc3.jpg',
       rating: 5,
       reviews: 150,
-      gender: "Female",   // ✅ add gender
+      gender: "Female",
       appointments: [
         {'time': '1 PM', 'description': 'Cosmetic skin treatment consultation.'},
       ],
@@ -86,16 +85,31 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
       image: 'assets/doc4.jpg',
       rating: 4.8,
       reviews: 90,
-      gender: "Male",   // ✅ add gender
+      gender: "Male",
       appointments: [
         {'time': '2 PM', 'description': 'Nano-therapy session.'},
       ],
     ),
   ];
 
+  // Helper method to get localized day names
+  List<String> _getLocalizedDays(BuildContext context) {
+    final localization = Provider.of<LocalizationService>(context, listen: false);
+    return [
+      localization.text('mon'),
+      localization.text('tue'),
+      localization.text('wed'),
+      localization.text('thu'),
+      localization.text('fri'),
+      localization.text('sat'),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
+    final localization = Provider.of<LocalizationService>(context);
+    final days = _getLocalizedDays(context); // Get localized day names
+
     // ✅ Filter doctors by search
     List<Doctor> filteredDoctors = doctors
         .where((doc) => doc.name.toLowerCase().contains(searchQuery.toLowerCase()))
@@ -126,7 +140,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Hi, Welcome Back', style: TextStyle(color: Colors.black54)),
+                          Text(localization.text('welcome_back'), style: TextStyle(color: Colors.black54)),
                           Text('John Doe', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
                         ],
                       ),
@@ -156,7 +170,6 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
                           );
                         },
                       ),
-
                     ],
                   ),
                 ],
@@ -175,7 +188,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
                         MaterialPageRoute(builder: (_) => DoctorScreen(doctors: doctors)),
                       );
                     },
-                    child: _iconTextButton(Icons.medical_services, 'Doctors'),
+                    child: _iconTextButton(Icons.medical_services, localization.text('doctors')),
                   ),
                   SizedBox(width: 15),
 
@@ -190,7 +203,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
                         ),
                       );
                     },
-                    child: _iconTextButton(Icons.favorite, 'Favorite'),
+                    child: _iconTextButton(Icons.favorite, localization.text('favorite')),
                   ),
                   SizedBox(width: 15),
                   Expanded(
@@ -202,7 +215,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
                         });
                       },
                       decoration: InputDecoration(
-                        hintText: 'Search doctors',
+                        hintText: localization.text('search_doctors'),
                         prefixIcon: Icon(Icons.search, size: 20),
                         filled: true,
                         fillColor: Colors.white,
@@ -246,7 +259,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
                           Text(dates[index].toString(),
                               style: TextStyle(color: selected ? Colors.white : Colors.black, fontWeight: FontWeight.bold)),
                           SizedBox(height: 5),
-                          Text(days[index],
+                          Text(days[index], // Use localized day name
                               style: TextStyle(color: selected ? Colors.white : Colors.black54, fontSize: 12)),
                         ],
                       ),
@@ -267,7 +280,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
                 child: filteredDoctors.isNotEmpty
                     ? Column(
                   children: [
-                    Text('${dates[selectedDateIndex]} ${days[selectedDateIndex]} - Today',
+                    Text('${dates[selectedDateIndex]} ${days[selectedDateIndex]} - ${localization.text('today')}',
                         style: TextStyle(color: Colors.black54, fontWeight: FontWeight.bold)),
                     SizedBox(height: 10),
                     ...selectedDoctor.appointments.map((appointment) {
@@ -279,7 +292,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
                     }).toList(),
                   ],
                 )
-                    : Center(child: Text("No doctors found", style: TextStyle(color: Colors.black54))),
+                    : Center(child: Text(localization.text('no_doctors_found'), style: TextStyle(color: Colors.black54))),
               ),
             ),
 
@@ -307,14 +320,11 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
         type: BottomNavigationBarType.fixed,
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.white70,
-        currentIndex: 0, // you can set 0,1,2,3 depending on active screen
+        currentIndex: 0,
         onTap: (index) {
-          // ✅ Safe doctor index (avoids crash if empty list)
-          final int safeIndex =
-          doctors.isNotEmpty ? selectedDoctorIndex.clamp(0, doctors.length - 1) : 0;
+          final int safeIndex = doctors.isNotEmpty ? selectedDoctorIndex.clamp(0, doctors.length - 1) : 0;
 
           if (index == 0) {
-            // Home → Always go to DoctorDashboard
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
@@ -322,7 +332,6 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
               ),
             );
           } else if (index == 1) {
-            // Chat
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
@@ -333,7 +342,6 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
               ),
             );
           } else if (index == 2) {
-            // Profile
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
@@ -355,17 +363,14 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
               ),
             );
           }
-
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.chat_bubble_outline), label: 'Chat'),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profile'),
-          BottomNavigationBarItem(icon: Icon(Icons.calendar_today_outlined), label: 'Calendar'),
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: localization.text('home')),
+          BottomNavigationBarItem(icon: Icon(Icons.chat_bubble_outline), label: localization.text('chat')),
+          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: localization.text('profile')),
+          BottomNavigationBarItem(icon: Icon(Icons.calendar_today_outlined), label: localization.text('calendar')),
         ],
       ),
-
-
     );
   }
 
@@ -457,7 +462,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
             GestureDetector(
               onTap: () {
                 setState(() {
-                  doctor.isFavorite = !doctor.isFavorite; // ✅ toggle
+                  doctor.isFavorite = !doctor.isFavorite;
                 });
               },
               child: Icon(

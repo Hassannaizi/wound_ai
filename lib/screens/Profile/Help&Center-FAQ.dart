@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 import 'Help&center_Contacts.dart';
-
-// Import your HelpCenterContacts screen
 
 class HelpCenterFAQ extends StatefulWidget {
   const HelpCenterFAQ({Key? key}) : super(key: key);
+
   @override
   _HelpCenterFAQState createState() => _HelpCenterFAQState();
 }
@@ -16,6 +16,8 @@ class _HelpCenterFAQState extends State<HelpCenterFAQ> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.blue,
@@ -24,7 +26,7 @@ class _HelpCenterFAQState extends State<HelpCenterFAQ> {
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text("Help Center"),
+        title: Text(locale.text('help_center')),
         centerTitle: true,
       ),
       body: Column(
@@ -35,12 +37,14 @@ class _HelpCenterFAQState extends State<HelpCenterFAQ> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                const Text("How Can We Help You?",
-                    style: TextStyle(color: Colors.white, fontSize: 16)),
+                Text(
+                  locale.text('help_search_title'),
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                ),
                 const SizedBox(height: 12),
                 TextField(
                   decoration: InputDecoration(
-                    hintText: "Search...",
+                    hintText: locale.text('help_search_hint'),
                     prefixIcon: const Icon(Icons.search),
                     filled: true,
                     fillColor: Colors.white,
@@ -57,13 +61,13 @@ class _HelpCenterFAQState extends State<HelpCenterFAQ> {
 
           const SizedBox(height: 10),
 
-          // ✅ Tabs moved outside blue container
+          // ✅ Tabs (FAQ, Contact Us)
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              buildTab("FAQ", 0),
+              buildTab(locale.text('help_tab_faq'), 0),
               const SizedBox(width: 10),
-              buildTab("Contact Us", 1),
+              buildTab(locale.text('help_tab_contact'), 1),
             ],
           ),
 
@@ -72,7 +76,7 @@ class _HelpCenterFAQState extends State<HelpCenterFAQ> {
           // ✅ Show FAQ or ContactUs
           Expanded(
             child: selectedTab == 0
-                ? buildFAQSection()
+                ? buildFAQSection(locale)
                 : const HelpCenterContacts(),
           ),
         ],
@@ -81,26 +85,26 @@ class _HelpCenterFAQState extends State<HelpCenterFAQ> {
   }
 
   // ✅ FAQ Section
-  Widget buildFAQSection() {
+  Widget buildFAQSection(LocalizationService locale) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
         children: [
-          // Sub categories (fix overflow with Wrap)
+          // ✅ Chips (Popular, General, Services)
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Expanded(child: buildChip("Popular Topic", 0)),
-              SizedBox(width: 8),
-              Expanded(child: buildChip("General", 1)),
-              SizedBox(width: 8),
-              Expanded(child: buildChip("Services", 2)),
+              Expanded(child: buildChip(locale.text('help_category_popular'), 0)),
+              const SizedBox(width: 8),
+              Expanded(child: buildChip(locale.text('help_category_general'), 1)),
+              const SizedBox(width: 8),
+              Expanded(child: buildChip(locale.text('help_category_services'), 2)),
             ],
           ),
 
           const SizedBox(height: 12),
 
-          // FAQ List
+          // ✅ FAQ List
           Expanded(
             child: ListView.builder(
               itemCount: 5,
@@ -110,15 +114,11 @@ class _HelpCenterFAQState extends State<HelpCenterFAQ> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: ExpansionTile(
-                    title: const Text("Lorem ipsum dolor sit amet?"),
-                    children: const [
+                    title: Text(locale.text('help_faq_question')),
+                    children: [
                       Padding(
-                        padding: EdgeInsets.all(12.0),
-                        child: Text(
-                          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. "
-                              "Praesent pellentesque congue lorem, vel tincidunt tortor placerat a. "
-                              "Proin ac diam quam. Aenean in sagittis magna, ut feugiat diam.",
-                        ),
+                        padding: const EdgeInsets.all(12.0),
+                        child: Text(locale.text('help_faq_answer')),
                       )
                     ],
                   ),

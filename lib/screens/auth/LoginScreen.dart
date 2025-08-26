@@ -1,6 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:wound_buddy_new/screens/auth/welcomeScreen.dart';
 
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:wound_buddy_new/screens/auth/welcomeScreen.dart';
+import '../../  assets/langs/en.dart';
+import '../../Language/localization_service.dart';
 import '../HOME/Home.dart';
 import 'Forget_Password.dart';
 import 'SignupScreen.dart';
@@ -31,23 +34,28 @@ class _LoginScreenState extends State<LoginScreen> {
     const dummyPassword = 'woltrio123';
 
     if (email == dummyEmail && password == dummyPassword) {
-      // Navigate to DoctorDashboard
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => DoctorDashboard()),
       );
     } else {
-      // Show error
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Invalid email or password')),
+        SnackBar(
+          content: Text(
+            Provider.of<LocalizationService>(context, listen: false)
+                .text('invalid_credentials'),
+          ),
+        ),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<LocalizationService>(context);
+
     return Scaffold(
-      backgroundColor: Colors.white, // Body background white
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -60,13 +68,28 @@ class _LoginScreenState extends State<LoginScreen> {
             );
           },
         ),
-        title: const Text(
-          'Log in',
+        title: Text(
+          lang.text('login_title'), // dynamic text
           style: TextStyle(color: Colors.blue),
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: Text(
+              lang.currentLang == en ? '🇬🇧' : '🇫🇷',
+              style: TextStyle(fontSize: 24),
+            ),
+            onPressed: () {
+              // Switch language
+              if (lang.currentLang == en) {
+                lang.changeLanguage('fr');
+              } else {
+                lang.changeLanguage('en');
+              }
+            },
+          ),
+        ],
       ),
-
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 30, vertical: 20),
@@ -75,7 +98,7 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               SizedBox(height: 20),
               Text(
-                'Welcome ',
+                lang.text('welcome'), // dynamic
                 style: TextStyle(
                   color: Colors.blue,
                   fontSize: 28,
@@ -84,7 +107,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               SizedBox(height: 15),
               Text(
-                'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+                lang.text('welcome_desc'),
                 style: TextStyle(color: Colors.black, fontSize: 14),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -93,7 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
               TextField(
                 controller: emailController,
                 decoration: InputDecoration(
-                  hintText: 'Email or Mobile number',
+                  hintText: lang.text('email_hint'),
                   hintStyle: TextStyle(color: Colors.black54),
                   contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
                   border: OutlineInputBorder(
@@ -106,7 +129,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: passwordController,
                 obscureText: _obscureText,
                 decoration: InputDecoration(
-                  hintText: 'Password',
+                  hintText: lang.text('password_hint'),
                   hintStyle: TextStyle(color: Colors.black54),
                   contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
                   border: OutlineInputBorder(
@@ -134,7 +157,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     );
                   },
                   child: Text(
-                    'Forget Password?',
+                    lang.text('forget_password'),
                     style: TextStyle(color: Colors.blue),
                   ),
                 ),
@@ -153,7 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     child: Text(
-                      'Login',
+                      lang.text('login_btn'),
                       style: TextStyle(color: Colors.white, fontSize: 16),
                     ),
                   ),
@@ -162,7 +185,7 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(height: 10),
               Center(
                 child: Text(
-                  'or Signup with',
+                  lang.text('or_signup_with'),
                   style: TextStyle(color: Colors.black, fontSize: 14),
                 ),
               ),
@@ -179,9 +202,12 @@ class _LoginScreenState extends State<LoginScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    "Don't have an account? ",
-                    style: TextStyle(color: Colors.black),
+                  Flexible(
+                    child: Text(
+                      lang.text('dont_have_account'),
+                      style: TextStyle(color: Colors.black),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                   TextButton(
                     onPressed: () {
@@ -191,12 +217,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       );
                     },
                     child: Text(
-                      'Signup',
+                      lang.text('signup'),
                       style: TextStyle(color: Colors.blue),
                     ),
                   ),
                 ],
               ),
+
             ],
           ),
         ),

@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
 import 'Favarite_Doctor.dart';
-import '../HOME/Home.dart'; // Doctor model
+import '../HOME/Home.dart';
 import 'Rating_doctor.dart';
 import 'Female_Doctor.dart';
 import 'doctor_info.dart';
 
 class MaleDoctorsScreen extends StatefulWidget {
   final List<Doctor> maleDoctors;
-
   const MaleDoctorsScreen({Key? key, required this.maleDoctors}) : super(key: key);
 
   @override
@@ -25,11 +26,13 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       backgroundColor: Colors.white,
 
       appBar: AppBar(
-        title: Text("Male Doctors", style: TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(loc.text('male_doctors'), style: TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: Colors.blue,
         centerTitle: true,
       ),
@@ -43,16 +46,8 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  Text(
-                    "Sort by",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
-                  ),
+                  Text(loc.text('sort_by'), style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black)),
                   SizedBox(width: 8),
-
-                  // Sort A->Z Button
                   ElevatedButton.icon(
                     onPressed: () {
                       setState(() {
@@ -60,31 +55,22 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
                       });
                     },
                     icon: Icon(Icons.sort_by_alpha, color: Colors.white),
-                    label: Text("A → Z"),
+                    label: Text(loc.text('sort_a_z')),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                   ),
                   SizedBox(width: 8),
-
-                  // ⭐ Rating Doctors Screen
                   IconButton(
                     icon: Icon(Icons.star, color: Colors.blue),
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              RatingScreen(doctors: filteredDoctors),
-                        ),
+                        MaterialPageRoute(builder: (_) => RatingScreen(doctors: filteredDoctors)),
                       );
                     },
                   ),
-
-                  // ❤️ Favorite Doctors Screen
                   IconButton(
                     icon: Icon(Icons.favorite, color: Colors.blue),
                     onPressed: () {
@@ -92,16 +78,12 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
                         context,
                         MaterialPageRoute(
                           builder: (_) => Favorite_DoctorScreen(
-                            doctors: filteredDoctors
-                                .where((doc) => doc.isFavorite)
-                                .toList(),
+                            doctors: filteredDoctors.where((doc) => doc.isFavorite).toList(),
                           ),
                         ),
                       );
                     },
                   ),
-
-                  // 👨 Male Doctors Screen
                   IconButton(
                     icon: Icon(Icons.male, color: Colors.blue),
                     onPressed: () {
@@ -109,16 +91,12 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
                         context,
                         MaterialPageRoute(
                           builder: (_) => MaleDoctorsScreen(
-                            maleDoctors: filteredDoctors
-                                .where((doc) => doc.gender == "Male")
-                                .toList(),
+                            maleDoctors: filteredDoctors.where((doc) => doc.gender == "Male").toList(),
                           ),
                         ),
                       );
                     },
                   ),
-
-                  // 👩 Female Doctors Screen
                   IconButton(
                     icon: Icon(Icons.female, color: Colors.blue),
                     onPressed: () {
@@ -126,9 +104,7 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
                         context,
                         MaterialPageRoute(
                           builder: (_) => FemaleDoctorsScreen(
-                            femaleDoctors: filteredDoctors
-                                .where((doc) => doc.gender == "Female")
-                                .toList(),
+                            femaleDoctors: filteredDoctors.where((doc) => doc.gender == "Female").toList(),
                           ),
                         ),
                       );
@@ -142,7 +118,7 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
           // Doctor List
           Expanded(
             child: filteredDoctors.isEmpty
-                ? Center(child: Text("No Male Doctors Found"))
+                ? Center(child: Text(loc.text('no_male_doctors')))
                 : ListView.builder(
               padding: EdgeInsets.all(12),
               itemCount: filteredDoctors.length,
@@ -159,7 +135,6 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Doctor Info Container
                         Container(
                           padding: EdgeInsets.all(12),
                           decoration: BoxDecoration(
@@ -179,16 +154,9 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Text(
-                                          doc.name,
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.blue),
-                                        ),
-                                        Text(
-                                          doc.specialty,
-                                          style: TextStyle(color: Colors.black54),
-                                        ),
+                                        Text(doc.name,
+                                            style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue)),
+                                        Text(doc.specialty, style: TextStyle(color: Colors.black54)),
                                       ],
                                     ),
                                   ),
@@ -198,20 +166,17 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  // Info Button
                                   ElevatedButton.icon(
                                     onPressed: () {
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) =>
-                                              DoctorInfoScreen(doctor: doc),
+                                          builder: (context) => DoctorInfoScreen(doctor: doc),
                                         ),
                                       );
                                     },
-                                    icon: Icon(Icons.info,
-                                        color: Colors.white, size: 16),
-                                    label: Text("Info"),
+                                    icon: Icon(Icons.info, color: Colors.white, size: 16),
+                                    label: Text(loc.text('info_btn')),
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: Colors.blue,
                                       foregroundColor: Colors.white,
@@ -220,32 +185,13 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
                                       ),
                                     ),
                                   ),
-
-                                  // Icons on right
                                   Row(
                                     children: [
+                                      IconButton(icon: Icon(Icons.calendar_today, color: Colors.blue), onPressed: () {}),
+                                      IconButton(icon: Icon(Icons.help_outline, color: Colors.blue), onPressed: () {}),
+                                      IconButton(icon: Icon(Icons.info_outline, color: Colors.blue), onPressed: () {}),
                                       IconButton(
-                                        icon: Icon(Icons.calendar_today,
-                                            color: Colors.blue),
-                                        onPressed: () {},
-                                      ),
-                                      IconButton(
-                                        icon:
-                                        Icon(Icons.help_outline, color: Colors.blue),
-                                        onPressed: () {},
-                                      ),
-                                      IconButton(
-                                        icon:
-                                        Icon(Icons.info_outline, color: Colors.blue),
-                                        onPressed: () {},
-                                      ),
-                                      IconButton(
-                                        icon: Icon(
-                                          doc.isFavorite
-                                              ? Icons.favorite
-                                              : Icons.favorite_border,
-                                          color: Colors.blue,
-                                        ),
+                                        icon: Icon(doc.isFavorite ? Icons.favorite : Icons.favorite_border, color: Colors.blue),
                                         onPressed: () {
                                           setState(() {
                                             doc.isFavorite = !doc.isFavorite;
@@ -257,7 +203,6 @@ class _MaleDoctorsScreenState extends State<MaleDoctorsScreen> {
                                 ],
                               ),
                               SizedBox(height: 12),
-
                             ],
                           ),
                         ),

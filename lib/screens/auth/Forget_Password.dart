@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../Language/localization_service.dart';
+
 
 class SetPasswordScreen extends StatefulWidget {
   @override
@@ -21,6 +24,8 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final localization = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: true,
@@ -28,12 +33,15 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.blue),
+          icon: const Icon(Icons.arrow_back, color: Colors.blue),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
-        title: Text('Set Password', style: TextStyle(color: Colors.blue)),
+        title: Text(
+          localization.text("set_password_title"),
+          style: const TextStyle(color: Colors.blue),
+        ),
         centerTitle: true,
       ),
       body: LayoutBuilder(
@@ -47,32 +55,40 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Top description text (two lines)
+                    // Top description text
                     Text(
-                      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, \nsed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-                      style: TextStyle(color: Colors.black, fontSize: 8),
+                      localization.text("set_password_desc"),
+                      style: const TextStyle(color: Colors.black, fontSize: 12),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
                     // Password field
                     _buildLabeledPasswordField(
-                        'Password', passwordController, _obscurePassword, (val) {
-                      setState(() {
-                        _obscurePassword = !_obscurePassword;
-                      });
-                    }),
+                      localization.text("password"),
+                      passwordController,
+                      _obscurePassword,
+                          () {
+                        setState(() {
+                          _obscurePassword = !_obscurePassword;
+                        });
+                      },
+                    ),
 
-                    SizedBox(height: 15),
+                    const SizedBox(height: 15),
 
                     // Confirm Password field
                     _buildLabeledPasswordField(
-                        'Confirm Password', confirmController, _obscureConfirm, (val) {
-                      setState(() {
-                        _obscureConfirm = !_obscureConfirm;
-                      });
-                    }),
+                      localization.text("confirm_password"),
+                      confirmController,
+                      _obscureConfirm,
+                          () {
+                        setState(() {
+                          _obscureConfirm = !_obscureConfirm;
+                        });
+                      },
+                    ),
 
-                    SizedBox(height: 30),
+                    const SizedBox(height: 30),
 
                     // Create Password button
                     SizedBox(
@@ -87,12 +103,15 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(30)),
                         ),
-                        child: Text('Create Password',
-                            style: TextStyle(color: Colors.white, fontSize: 16)),
+                        child: Text(
+                          localization.text("create_password_btn"),
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 16),
+                        ),
                       ),
                     ),
 
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),
@@ -104,30 +123,35 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
   }
 
   Widget _buildLabeledPasswordField(
-      String label, TextEditingController controller, bool obscureText, Function toggle) {
+      String label,
+      TextEditingController controller,
+      bool obscureText,
+      Function toggle) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(color: Colors.black)),
-        SizedBox(height: 5),
+        Text(label, style: const TextStyle(color: Colors.black)),
+        const SizedBox(height: 5),
         TextField(
           controller: controller,
           obscureText: obscureText,
           textAlign: TextAlign.left,
           decoration: InputDecoration(
             hintText: '***********',
-            hintStyle: TextStyle(color: Colors.blue),
-            contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(25)),
+            hintStyle: const TextStyle(color: Colors.blue),
+            contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(25)),
             suffixIcon: IconButton(
               icon: Icon(
                 obscureText ? Icons.visibility_off : Icons.visibility,
                 color: Colors.grey,
               ),
-              onPressed: () => toggle(true),
+              onPressed: () => toggle(),
             ),
           ),
-          style: TextStyle(color: Colors.black),
+          style: const TextStyle(color: Colors.black),
         ),
       ],
     );

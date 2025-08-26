@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../Language/localization_service.dart';
+
 
 class NotificationSettingsScreen extends StatefulWidget {
   const NotificationSettingsScreen({Key? key}) : super(key: key);
@@ -22,11 +26,13 @@ class _NotificationSettingsScreenState
 
   @override
   Widget build(BuildContext context) {
+    final locale = Provider.of<LocalizationService>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "Notification Settings",
-          style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
+        title: Text(
+          locale.text("notification_settings"),
+          style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.white,
         elevation: 0,
@@ -34,11 +40,11 @@ class _NotificationSettingsScreenState
       ),
       body: ListView(
         children: [
-          const Padding(
-            padding: EdgeInsets.all(16.0),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
             child: Text(
-              "General Notification",
-              style: TextStyle(
+              locale.text("general_notification"),
+              style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: Colors.black54,
@@ -46,28 +52,28 @@ class _NotificationSettingsScreenState
             ),
           ),
 
-          buildSwitchTile(Icons.notifications, "General Notification",
+          buildSwitchTile(Icons.notifications, locale.text("general_notification"),
               generalNotification, (val) {
                 setState(() => generalNotification = val);
               }),
 
-          buildSwitchTile(Icons.volume_up, "Sound", sound, (val) {
+          buildSwitchTile(Icons.volume_up, locale.text("sound"), sound, (val) {
             setState(() => sound = val);
           }),
 
-          buildSwitchTile(Icons.call, "Sound Call", soundCall, (val) {
+          buildSwitchTile(Icons.call, locale.text("sound_call"), soundCall, (val) {
             setState(() => soundCall = val);
           }),
 
-          buildSwitchTile(Icons.vibration, "Vibrate", vibrate, (val) {
+          buildSwitchTile(Icons.vibration, locale.text("vibrate"), vibrate, (val) {
             setState(() => vibrate = val);
           }),
 
-          const Padding(
-            padding: EdgeInsets.all(16.0),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
             child: Text(
-              "Special Offers",
-              style: TextStyle(
+              locale.text("special_offers"),
+              style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: Colors.black54,
@@ -75,19 +81,20 @@ class _NotificationSettingsScreenState
             ),
           ),
 
-          buildSwitchTile(Icons.local_offer, "Promo and Discount",
+          buildSwitchTile(Icons.local_offer, locale.text("promo_discount"),
               promoDiscount, (val) {
                 setState(() => promoDiscount = val);
               }),
 
-          buildSwitchTile(Icons.account_balance_wallet, "Payments", payments,
-                  (val) {
+          buildSwitchTile(Icons.account_balance_wallet, locale.text("payments"),
+              payments, (val) {
                 setState(() => payments = val);
               }),
 
-          buildSwitchTile(Icons.card_giftcard, "Cashback", cashback, (val) {
-            setState(() => cashback = val);
-          }),
+          buildSwitchTile(Icons.card_giftcard, locale.text("cashback"), cashback,
+                  (val) {
+                setState(() => cashback = val);
+              }),
         ],
       ),
     );
