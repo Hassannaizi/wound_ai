@@ -575,10 +575,11 @@ class _DoctorInfoScreenState extends State<DoctorInfoScreen> {
 
               SizedBox(height: 20),
 
-              // ✅ Additional Sections
-              _section(lang.text('profile'), "Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
-              _section(lang.text('career_path'), "Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
-              _section(lang.text('highlights'), "Lorem ipsum dolor sit amet, consectetur adipiscing elit."),
+              // ✅ Additional Sections in English
+              _section('Profile', "Dr. John Doe has 10 years of experience in cardiology."),
+              _section('Career Path', "Started as a resident, then became a specialist, now leading a team of doctors."),
+              _section('Highlights', "Published 5 research papers, awarded Best Doctor 2022."),
+
             ],
           ),
         ),
